@@ -15,6 +15,7 @@
   --text-muted: #71717a;
   --accent: #e08a4b;
   --accent-bright: #f2b880;
+  --accent-contrast: #0b0b0d;
   --accent-soft: rgba(224, 138, 75, 0.12);
   --accent-border: rgba(224, 138, 75, 0.32);
   --glow-rgb: 224, 138, 75;
@@ -37,6 +38,7 @@
   --text-muted: #72727e;
   --accent: #b85d23;
   --accent-bright: #984614;
+  --accent-contrast: #ffffff;
   --accent-soft: rgba(184, 93, 35, 0.1);
   --accent-border: rgba(184, 93, 35, 0.3);
   --glow-rgb: 184, 93, 35;

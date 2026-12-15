@@ -179,7 +179,7 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
               className="inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition-opacity hover:opacity-90"
               style={{
                 backgroundColor: "var(--accent)",
-                color: "#0b0b0d",
+                color: "var(--accent-contrast)",
               }}
             >
               <span>Visit Live Project</span>

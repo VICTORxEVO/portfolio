@@ -272,7 +272,7 @@ export const projects: Project[] = [
     ],
     metrics: [
       { label: "Install Size", value: "140 kB" },
-      { label: "Parse Speed", value: "10k commits/s" },
+      { label: "Parse Speed", value: "10k / sec" },
       { label: "Dependencies", value: "2" },
     ],
     tech: ["TypeScript", "Node.js", "Git", "CLI", "GitHub Actions"],

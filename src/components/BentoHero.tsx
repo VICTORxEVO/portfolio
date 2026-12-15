@@ -101,7 +101,7 @@ export function BentoHero() {
               className="inline-flex items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition-transform hover:-translate-y-0.5"
               style={{
                 backgroundColor: "var(--accent)",
-                color: "#0b0b0d",
+                color: "var(--accent-contrast)",
               }}
             >
               <span>View Projects</span>
