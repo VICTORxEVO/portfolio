@@ -41,7 +41,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
         <div
           role="tablist"
           aria-label="Filter projects by category"
-          className="mb-10 flex flex-wrap gap-1.5 rounded-xl border p-1"
+          className="mb-10 flex shrink-0 flex-wrap gap-1.5 rounded-xl border p-1"
           style={{
             backgroundColor: "var(--bg-surface)",
             borderColor: "var(--border-subtle)",
@@ -56,7 +56,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                 type="button"
                 aria-selected={isActive}
                 onClick={() => setActiveCategory(category)}
-                className="rounded-lg px-3 py-1.5 font-mono text-xs transition-colors"
+                className="whitespace-nowrap rounded-lg px-3 py-1.5 font-mono text-xs transition-colors"
                 style={{
                   backgroundColor: isActive
                     ? "var(--accent-soft)"
