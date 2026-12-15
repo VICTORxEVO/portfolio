@@ -34,6 +34,20 @@ export function CommandPalette({
   onClose,
   onSelectProject,
 }: CommandPaletteProps) {
+  if (!open) return null;
+
+  return (
+    <CommandPaletteDialog
+      onClose={onClose}
+      onSelectProject={onSelectProject}
+    />
+  );
+}
+
+function CommandPaletteDialog({
+  onClose,
+  onSelectProject,
+}: Omit<CommandPaletteProps, "open">) {
   const { theme, toggleTheme } = useTheme();
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
@@ -125,16 +139,10 @@ export function CommandPalette({
   }, [items, query]);
 
   useEffect(() => {
-    if (open) {
-      setQuery("");
-      setActiveIndex(0);
-      requestAnimationFrame(() => inputRef.current?.focus());
-    }
-  }, [open]);
+    inputRef.current?.focus();
+  }, []);
 
   useEffect(() => {
-    if (!open) return;
-
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         e.preventDefault();
@@ -159,9 +167,7 @@ export function CommandPalette({
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [activeIndex, filtered, onClose, open]);
-
-  if (!open) return null;
+  }, [activeIndex, filtered, onClose]);
 
   return (
     <div
