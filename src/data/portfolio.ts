@@ -1,4 +1,4 @@
-export type ProjectCategory = "All" | "Full-Stack" | "Frontend" | "Systems" | "Tools";
+export type ProjectCategory = "All" | "Full-Stack" | "Systems" | "Tools";
 
 export interface SocialLink {
   label: string;
@@ -19,7 +19,7 @@ export interface Project {
   category: Exclude<ProjectCategory, "All">;
   year: string;
   role: string;
-  status: "Live" | "Open Source" | "Case Study";
+  status: "Open Source" | "Full-Stack" | "Systems";
   summary: string;
   description: string;
   architecture: string;
@@ -71,68 +71,64 @@ export interface Profile {
 
 /**
  * ============================================================================
- * PORTFOLIO DATA — SINGLE SOURCE OF TRUTH
- * Edit this file to personalize your name, bio, links, projects, and timeline.
+ * PORTFOLIO DATA — YASSIR SBAI JOUILIL
  * ============================================================================
  */
 
 export const profile: Profile = {
-  name: "Alex Morgan",
-  monogram: "AM",
-  role: "Full-Stack Software Engineer",
+  name: "Yassir Sbai Jouilil",
+  monogram: "YS",
+  role: "Full-Stack & Backend Software Engineer",
   tagline:
-    "I engineer fast, resilient web applications and craft interfaces where precision meets clarity.",
-  location: "Remote · Worldwide",
-  timezone: "UTC",
-  email: "hello@alexmorgan.dev",
-  resumeUrl: "#contact", // Replace with "/resume.pdf" once you add your CV to /public
+    "1337 Coding School (UM6P) software engineering student building full-stack TypeScript & Python web applications, resilient REST APIs, and low-level systems.",
+  location: "Kenitra, Morocco",
+  timezone: "Africa/Casablanca",
+  email: "ysbai-jo.pro@outlook.com",
+  resumeUrl: "/resume.pdf",
   availability: {
-    label: "Available for select roles & projects",
+    label: "Seeking 4–6 month end-of-studies internship (1337 agreement)",
     available: true,
   },
-  currentFocus: "Next.js, TypeScript, Design Systems & Edge APIs",
-  yearsOfCraft: "4+ yrs",
+  currentFocus: "Next.js, TypeScript, Node.js/Express, Django & PostgreSQL",
+  yearsOfCraft: "2023 — 2026",
   aboutParagraphs: [
-    "I'm a software engineer focused on building thoughtful digital products from database schema to final pixel. I care deeply about performance budgets, readable architecture, and interfaces that feel effortless under your fingertips.",
-    "Whether I'm architecting a full-stack application, refining a component library, or untangling a tricky latency bottleneck, I aim for software that stays maintainable long after launch day.",
+    "I'm a 22-year-old software engineering student at 1337 Coding School (UM6P) in Morocco. Through 1337's peer-to-peer Common Core and full-stack product builds, I've developed a strong foundation spanning low-level C/C++ systems, containerized infrastructure, and modern web applications.",
+    "Recently I built PC Craft—a full-stack PC hardware store and 8-slot compatibility builder with Next.js 15, Express 5, Prisma, and PostgreSQL—and Atlas Walk, a trilingual (EN/FR/AR) Django 5.2 e-commerce platform backed by 141 automated tests. I speak Arabic (native), French, and English, and I'm available immediately for a 4 to 6 month Full-Stack or Backend internship.",
   ],
   principles: [
     {
-      title: "Clarity over cleverness",
-      detail: "Clean types, predictable state, and code that teammates enjoy reading.",
+      title: "Correctness by design",
+      detail:
+        "Atomic transactions, server-side Decimal pricing, Zod validation, and automated test coverage.",
     },
     {
-      title: "Speed is a feature",
-      detail: "Sub-second loads, crisp transitions, and lean bundles by default.",
+      title: "Full-stack ownership",
+      detail:
+        "From PostgreSQL GIN indexes and JWT rotation to responsive, progressively enhanced UIs.",
     },
     {
-      title: "Craft in the details",
-      detail: "Keyboard shortcuts, accessible semantics, and tactile micro-interactions.",
+      title: "Systems mindset",
+      detail:
+        "Grounded in C/C++ internals, HTTP protocols, Linux, and Docker container orchestration.",
     },
   ],
   socials: [
     {
       label: "GitHub",
-      href: "https://github.com/yourusername",
-      handle: "github.com/yourusername",
+      href: "https://github.com/VICTORxEVO",
+      handle: "github.com/VICTORxEVO",
       icon: "github",
     },
     {
       label: "LinkedIn",
-      href: "https://linkedin.com/in/yourusername",
-      handle: "in/yourusername",
+      href: "https://linkedin.com/in/ysbai-jo",
+      handle: "in/ysbai-jo",
       icon: "linkedin",
     },
     {
-      label: "X / Twitter",
-      href: "https://x.com/yourusername",
-      handle: "@yourusername",
-      icon: "twitter",
-    },
-    {
       label: "Email",
-      href: "mailto:hello@alexmorgan.dev",
-      handle: "hello@alexmorgan.dev",
+      href: "mailto:ysbai-jo.pro@outlook.com",
+      handle: "ysbai-jo.pro@outlook.com",
       icon: "mail",
     },
   ],
@@ -141,198 +137,259 @@ export const profile: Profile = {
 export const skillGroups: SkillGroup[] = [
   {
     title: "Languages",
-    items: ["TypeScript", "JavaScript (ES2024)", "Python", "SQL", "HTML5 / CSS3"],
+    items: [
+      "TypeScript",
+      "JavaScript (ES6+)",
+      "Python",
+      "C",
+      "C++",
+      "HTML5 / CSS3",
+      "Bash",
+    ],
   },
   {
     title: "Frontend & UI",
-    items: ["Next.js", "React", "Tailwind CSS", "Design Systems", "Accessibility (WCAG)"],
+    items: [
+      "Next.js 15",
+      "React 19",
+      "Tailwind CSS",
+      "TanStack Query",
+      "Zustand",
+      "Vanilla JS",
+    ],
   },
   {
     title: "Backend & Data",
-    items: ["Node.js", "PostgreSQL", "REST & GraphQL", "Redis", "Prisma / Drizzle"],
+    items: [
+      "Node.js",
+      "Express 5",
+      "Django 5.2",
+      "REST APIs",
+      "JWT Authentication",
+      "Zod",
+      "PostgreSQL",
+      "MariaDB",
+      "SQLite",
+      "Prisma",
+    ],
   },
   {
-    title: "Tooling & Workflow",
-    items: ["Git & GitHub Actions", "Docker", "Playwright / Vitest", "Vercel", "Linux"],
+    title: "Systems, Infra & Languages",
+    items: [
+      "Docker",
+      "Linux",
+      "Git",
+      "Automated Testing",
+      "Arabic (Native)",
+      "French",
+      "English",
+    ],
   },
 ];
 
 export const projectCategories: ProjectCategory[] = [
   "All",
   "Full-Stack",
-  "Frontend",
   "Systems",
   "Tools",
 ];
 
 export const projects: Project[] = [
   {
-    id: "meridian-workspace",
-    title: "Meridian Workspace",
-    tagline: "Real-time collaborative issue tracker and roadmap planner for engineering teams.",
+    id: "pc-craft",
+    title: "PC Craft",
+    tagline:
+      "Full-stack PC hardware store & interactive 8-slot custom PC builder with live compatibility checks.",
     category: "Full-Stack",
     year: "2026",
-    role: "Creator & Full-Stack Engineer",
-    status: "Live",
+    role: "Full-Stack Developer",
+    status: "Full-Stack",
     featured: true,
     summary:
-      "A keyboard-first project management workspace with optimistic updates, instant filtering, and live presence indicators.",
+      "TypeScript e-commerce platform built with Next.js 15, React 19, Express 5, Prisma, and PostgreSQL 16 (Docker), featuring a shared hardware compatibility engine.",
     description:
-      "Built to explore how fast a web-based workspace can feel when local-first state patterns meet server-rendered Next.js routes. Meridian supports custom workflows, command-palette actions, and real-time multi-user sync without sluggish page reloads.",
+      "PC Craft is a complete PC parts store and custom configurator. Users can assemble builds across 8 component slots with real-time compatibility validation (CPU sockets, RAM generation, case form factors, and PSU wattage) while browsing specs filtered directly on PostgreSQL JSONB columns.",
     architecture:
-      "Next.js App Router with Server Actions for mutations, PostgreSQL for relational data, and an optimistic client cache layer that reconciles conflicts cleanly on reconnect.",
+      "Next.js 15 + React 19 front end with TanStack Query and Zustand, paired with an Express 5 REST API, Prisma ORM, PostgreSQL 16 (Docker) with GIN-indexed JSONB specs, Helmet, rate limiting, and Zod validation.",
     highlights: [
-      "Keyboard-first navigation with full Cmd+K command palette and Vim-style list traversal.",
-      "Optimistic UI updates keeping median interaction latency under 30ms.",
-      "Role-based workspace permissions and shareable read-only roadmap views.",
+      "Interactive 8-slot PC builder with live compatibility checks shared between front end and back end.",
+      "JWT authentication in HTTP-only cookies with rotated multi-device refresh tokens and role-based admin access.",
+      "Cash-on-delivery checkout flow with atomic stock decrement, price-drift checks, and Moroccan retailer price comparison.",
     ],
     metrics: [
-      { label: "Interaction Latency", value: "< 30ms" },
-      { label: "Lighthouse Perf", value: "99 / 100" },
-      { label: "Test Coverage", value: "92%" },
+      { label: "Builder Slots", value: "8 Slots" },
+      { label: "DB Indexing", value: "JSONB + GIN" },
+      { label: "Auth", value: "JWT + Refresh" },
     ],
-    tech: ["Next.js", "TypeScript", "PostgreSQL", "Tailwind CSS", "WebSockets"],
-    liveUrl: "https://example.com",
-    repoUrl: "https://github.com/yourusername/meridian",
+    tech: [
+      "Next.js 15",
+      "React 19",
+      "TypeScript",
+      "Express 5",
+      "Prisma",
+      "PostgreSQL 16",
+      "Tailwind CSS",
+      "TanStack Query",
+      "Zustand",
+      "Zod",
+    ],
+    repoUrl: "https://github.com/VICTORxEVO/PC-Craft",
   },
   {
-    id: "foundry-ui",
-    title: "Foundry Design System",
-    tagline: "Accessible, token-driven React component primitives for high-density web apps.",
-    category: "Frontend",
+    id: "atlas-walk",
+    title: "Atlas Walk",
+    tagline:
+      "Modular 6-app trilingual e-commerce platform in English, French, and Arabic (RTL) with Stripe Checkout.",
+    category: "Full-Stack",
     year: "2025",
-    role: "Design Engineer",
-    status: "Open Source",
+    role: "Full-Stack & Backend Developer",
+    status: "Full-Stack",
     featured: true,
     summary:
-      "A lightweight set of 24 composable UI primitives with zero runtime CSS overhead, strict ARIA compliance, and dark/light token themes.",
+      "Built with Python, Django 5.2, Vanilla JS, and CSS logical properties—featuring variant-level stock, verified-buyer reviews, and 141 automated tests.",
     description:
-      "Foundry bridges visual polish and strict accessibility. Every component ships with predictable keyboard navigation, focus management, and CSS custom property hooks so product teams can theme interfaces without fighting specificity.",
+      "Atlas Walk is a modular 6-app Django store (catalog, cart, accounts, orders, reviews, favorites) supporting seamless English, French, and RTL Arabic layouts. It pairs a progressively enhanced Fetch API UI and light/dark themes with a strict, transactional back end.",
     architecture:
-      "Published as tree-shakeable ESM modules built with TypeScript and Tailwind CSS v4 tokens, verified with automated Playwright accessibility audits.",
+      "Django 5.2 modular architecture with N+1-free product queries, server-side pricing in Decimal, Stripe Checkout (test mode) with verified webhook signatures and idempotent order payment, plus a custom Django Admin sales dashboard.",
     highlights: [
-      "24 composable primitives including Dialog, Drawer, Command, Combobox, and DataTable.",
-      "Zero-flash theme switching driven purely by semantic CSS variables.",
-      "Interactive documentation playground with live prop inspection.",
+      "Trilingual support (EN / FR / AR) with full RTL layout powered by CSS logical properties.",
+      "Variant-level stock tracking, session cart, wishlist, verified-buyer reviews, and Stripe webhook verification.",
+      "Backed by 141 automated tests using Django TestCase and unittest.mock.",
     ],
     metrics: [
-      { label: "Core Bundle", value: "6.4 kB" },
-      { label: "Components", value: "24" },
-      { label: "A11y Score", value: "100%" },
+      { label: "Test Suite", value: "141 Tests" },
+      { label: "Languages", value: "EN / FR / AR" },
+      { label: "Django Apps", value: "6 Modular" },
     ],
-    tech: ["React", "TypeScript", "Tailwind CSS", "ARIA", "Storybook"],
-    liveUrl: "https://example.com",
-    repoUrl: "https://github.com/yourusername/foundry-ui",
+    tech: [
+      "Python",
+      "Django 5.2",
+      "Stripe API",
+      "SQLite",
+      "Vanilla JS",
+      "CSS3 (RTL)",
+      "unittest.mock",
+    ],
+    repoUrl: "https://github.com/VICTORxEVO/atlas-walk",
   },
   {
-    id: "pulse-telemetry",
-    title: "Pulse Edge Telemetry",
-    tagline: "Lightweight uptime monitoring and latency analytics across global regions.",
+    id: "webserv",
+    title: "Custom HTTP Web Server",
+    tagline:
+      "Concurrent HTTP/1.1 web server engineered from scratch in standard C++98.",
     category: "Systems",
     year: "2025",
-    role: "Backend & Systems Engineer",
-    status: "Case Study",
+    role: "Systems Programmer",
+    status: "Systems",
     summary:
-      "Distributed HTTP health-check collector that aggregates p50/p95/p99 latency curves and dispatches webhook alerts within seconds.",
+      "Designed and implemented the core networking architecture to reliably receive, parse, route, and respond to concurrent HTTP requests.",
     description:
-      "Designed as a lean alternative to bloated observability suites for indie products and mid-size teams. Pulse schedules synthetic probes across edge regions, stores rolled-up time-series windows, and renders crisp status pages.",
+      "Built without high-level web frameworks to master TCP/IP socket programming, non-blocking I/O multiplexing, and HTTP protocol semantics from the ground up.",
     architecture:
-      "Worker-based probe scheduler feeding a batched ingestion queue, time-bucketed PostgreSQL aggregations, and cached edge status endpoints.",
+      "Event-driven C++98 socket server handling concurrent client connections, incremental HTTP request parsing, static/CGI response generation, and error handling.",
     highlights: [
-      "Sub-second anomaly detection with configurable Slack, Discord, and webhook alerts.",
-      "Automatic multi-region verification to eliminate single-node false positives.",
-      "Public embeddable status badges with 90-day uptime history bars.",
+      "Engineered from scratch in strict standard C++98 with zero external web dependencies.",
+      "Reliable concurrent request parsing, routing, and response lifecycle management.",
+      "Deep practical mastery of HTTP/1.1 headers, status codes, and network protocols.",
     ],
     metrics: [
-      { label: "Checks / Day", value: "1.2M+" },
-      { label: "Alert Dispatch", value: "< 4s" },
-      { label: "Regions", value: "8" },
+      { label: "Standard", value: "C++98" },
+      { label: "Protocol", value: "HTTP / 1.1" },
+      { label: "I/O Model", value: "Concurrent" },
     ],
-    tech: ["Node.js", "TypeScript", "PostgreSQL", "Redis", "Docker"],
-    repoUrl: "https://github.com/yourusername/pulse-telemetry",
+    tech: ["C++98", "TCP/IP Sockets", "HTTP/1.1", "Linux", "Non-blocking I/O"],
+    repoUrl: "https://github.com/FsHub-Major/webserv",
   },
   {
-    id: "git-chronicle",
-    title: "Git Chronicle CLI",
-    tagline: "Zero-config changelog generator and release notes assistant for monorepos.",
+    id: "inception",
+    title: "Complete Docker Web Infrastructure",
+    tagline:
+      "Multi-container web stack orchestrating NGINX, WordPress, MariaDB, and Redis with Docker Compose.",
     category: "Tools",
-    year: "2024",
-    role: "Author",
+    year: "2025",
+    role: "Infrastructure Engineer",
     status: "Open Source",
     summary:
-      "Parses conventional commits across workspaces to generate clean Markdown release notes, contributor credits, and SemVer bump suggestions.",
+      "Designed and deployed an isolated, containerized web infrastructure with custom Dockerfiles, TLS termination, and Redis caching.",
     description:
-      "Created to remove the friction of cutting consistent releases across multi-package repositories. Git Chronicle analyzes commit ranges, groups breaking changes automatically, and integrates directly into GitHub Actions.",
+      "Inception orchestrates a production-style multi-service web environment where each service runs in its own hardened container connected over a private Docker network.",
     architecture:
-      "Standalone Node.js CLI with zero heavy runtime dependencies, deterministic commit AST parser, and pluggable Markdown/JSON formatters.",
+      "Docker Compose setup coordinating an NGINX reverse proxy, WordPress application container, MariaDB relational database, and Redis object cache.",
     highlights: [
-      "Supports monorepo package scoping and conventional commit categories out of the box.",
-      "Dry-run preview mode with colorized terminal diff output.",
-      "Drop-in GitHub Action workflow for automated release drafting.",
+      "Isolated service containers built from custom Dockerfiles with persistent volumes.",
+      "NGINX entry point routing requests cleanly to WordPress and PHP-FPM.",
+      "Integrated Redis caching layer to accelerate backend database performance.",
     ],
     metrics: [
-      { label: "Install Size", value: "140 kB" },
-      { label: "Parse Speed", value: "10k / sec" },
-      { label: "Dependencies", value: "2" },
+      { label: "Containers", value: "4 Services" },
+      { label: "Cache Layer", value: "Redis" },
+      { label: "Orchestration", value: "Compose" },
     ],
-    tech: ["TypeScript", "Node.js", "Git", "CLI", "GitHub Actions"],
-    repoUrl: "https://github.com/yourusername/git-chronicle",
+    tech: ["Docker", "Docker Compose", "NGINX", "WordPress", "MariaDB", "Redis"],
+    repoUrl: "https://github.com/VICTORxEVO/inception",
+  },
+  {
+    id: "minishell",
+    title: "Command-Line Shell Program",
+    tagline:
+      "Custom Bash-like command-line interpreter built from scratch in C.",
+    category: "Systems",
+    year: "2024",
+    role: "Systems Programmer",
+    status: "Systems",
+    summary:
+      "A Unix shell interpreter implementing command parsing, process execution, pipelines, redirections, and environment variable management.",
+    description:
+      "Built in C to explore how POSIX shells tokenize input, manage file descriptors, fork child processes, and handle signals.",
+    architecture:
+      "Modular lexer/parser feeding an execution engine built on POSIX syscalls (`fork`, `execve`, `pipe`, `dup2`, `waitpid`) and custom built-in commands.",
+    highlights: [
+      "Custom tokenizer and parser handling quotes, environment variable expansion, and pipelines.",
+      "Process lifecycle and file-descriptor management for redirections and multi-stage pipes.",
+      "Implemented core shell built-ins and clean memory management in C.",
+    ],
+    metrics: [
+      { label: "Language", value: "C" },
+      { label: "Target", value: "POSIX / Bash" },
+      { label: "Core", value: "Pipes & Env" },
+    ],
+    tech: ["C", "POSIX Syscalls", "Linux", "Shell Parsing", "Process Management"],
+    repoUrl: "https://github.com/VICTORxEVO/minishell",
   },
 ];
 
 export const experience: ExperienceItem[] = [
   {
-    id: "role-current",
-    period: "2024 — PRESENT",
-    role: "Senior Full-Stack Engineer",
-    company: "Northstar Labs",
-    companyUrl: "https://example.com",
-    location: "Remote",
+    id: "1337-education",
+    period: "2023 — 2026",
+    role: "Software Engineering — Common Core",
+    company: "1337 Coding School (UM6P)",
+    location: "Morocco",
     current: true,
     summary:
-      "Leading architecture and UI engineering for core customer-facing web applications and internal developer tooling.",
+      "Peer-to-peer, project-driven software engineering curriculum (42 Network) covering systems programming, algorithms, networking, containerization, and full-stack web architecture.",
     highlights: [
-      "Architected a Next.js + TypeScript application platform serving 40k+ monthly active users with 99.95% uptime.",
-      "Reduced initial page load time by 42% through server-component streaming, bundle splitting, and query caching.",
-      "Established a shared component library and PR review guidelines adopted across 3 product squads.",
+      "Engineered low-level systems in C and C++98 including a custom Bash-like shell (minishell) and a concurrent HTTP/1.1 web server (webserv).",
+      "Designed and deployed multi-container Docker infrastructure (NGINX, WordPress, MariaDB, Redis).",
+      "Built full-stack web platforms in TypeScript (Next.js 15, Express 5, Prisma, PostgreSQL) and Python (Django 5.2, Stripe, 141 automated tests).",
+      "Seeking a 4 to 6 month end-of-studies internship as a Full-Stack or Backend Web Developer with an internship agreement provided by 1337.",
     ],
-    tech: ["Next.js", "TypeScript", "PostgreSQL", "Tailwind CSS", "Docker"],
-  },
-  {
-    id: "role-previous",
-    period: "2022 — 2024",
-    role: "Software Engineer",
-    company: "Craftline Digital",
-    companyUrl: "https://example.com",
-    location: "Hybrid",
-    summary:
-      "Built full-stack SaaS features, interactive dashboards, and REST APIs for B2B analytics products.",
-    highlights: [
-      "Designed and shipped an interactive reporting studio supporting real-time filters and CSV/PDF exports.",
-      "Migrated legacy JavaScript modules to strict TypeScript, cutting production runtime regressions by 35%.",
-      "Collaborated closely with product designers to ship WCAG AA-compliant workflows and keyboard shortcuts.",
+    tech: [
+      "TypeScript",
+      "Next.js",
+      "Node.js",
+      "Python",
+      "Django",
+      "PostgreSQL",
+      "Docker",
+      "C / C++",
     ],
-    tech: ["React", "TypeScript", "Node.js", "GraphQL", "Redis"],
-  },
-  {
-    id: "role-early",
-    period: "2020 — 2022",
-    role: "Frontend Developer & CS Foundations",
-    company: "Independent & Open Source",
-    location: "Remote",
-    summary:
-      "Built bespoke web applications for early-stage startups while contributing to open-source TypeScript tooling.",
-    highlights: [
-      "Delivered 8+ responsive marketing and web app launches with strong SEO and accessibility scores.",
-      "Contributed documentation, bug fixes, and unit tests to community React and Node.js packages.",
-    ],
-    tech: ["TypeScript", "React", "CSS", "Node.js", "Git"],
   },
 ];
 
 export const navItems = [
   { id: "about", index: "01", label: "About" },
   { id: "projects", index: "02", label: "Projects" },
-  { id: "experience", index: "03", label: "Experience" },
+  { id: "experience", index: "03", label: "Education" },
   { id: "contact", index: "04", label: "Contact" },
 ] as const;

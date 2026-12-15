@@ -24,9 +24,10 @@ export function BentoHero() {
           hour: "2-digit",
           minute: "2-digit",
           timeZone: profile.timezone,
+          timeZoneName: "short",
           hour12: false,
         }).format(new Date());
-        setTimeString(`${formatted} ${profile.timezone}`);
+        setTimeString(formatted);
       } catch {
         setTimeString(profile.timezone);
       }
@@ -132,6 +133,8 @@ export function BentoHero() {
 
             <a
               href={profile.resumeUrl}
+              target="_blank"
+              rel="noreferrer"
               className="inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2.5 font-mono text-xs text-secondary transition-colors hover:text-primary"
             >
               <FileText className="h-3.5 w-3.5 text-accent" />
@@ -180,7 +183,7 @@ export function BentoHero() {
                 className="mt-4 flex items-center justify-between border-t pt-3 font-mono text-xs"
                 style={{ borderColor: "var(--border-subtle)" }}
               >
-                <span className="text-muted">Experience</span>
+                <span className="text-muted">1337 UM6P</span>
                 <span className="font-semibold text-accent">
                   {profile.yearsOfCraft}
                 </span>

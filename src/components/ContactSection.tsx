@@ -109,7 +109,7 @@ export function ContactSection() {
         </div>
 
         <div
-          className="mt-8 grid grid-cols-1 gap-3 border-t pt-7 sm:grid-cols-2 lg:grid-cols-4"
+          className="mt-8 grid grid-cols-1 gap-3 border-t pt-7 sm:grid-cols-3"
           style={{ borderColor: "var(--border-subtle)" }}
         >
           {profile.socials.map((social) => (

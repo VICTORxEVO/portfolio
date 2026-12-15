@@ -12,9 +12,9 @@ export function ExperienceTimeline() {
     >
       <SectionHeader
         index="03"
-        eyebrow="Experience"
-        title="Where I've built & shipped"
-        description="A chronological snapshot of roles, impact, and the systems I've helped design and scale."
+        eyebrow="Education"
+        title="Where I've trained & built"
+        description="My software engineering curriculum at 1337 Coding School (UM6P) and the technical milestones behind my projects."
       />
 
       <div className="relative pl-6 sm:pl-8">
