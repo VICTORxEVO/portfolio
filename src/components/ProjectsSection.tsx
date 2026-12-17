@@ -34,7 +34,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
           index="02"
           eyebrow="Selected Work"
           title="Projects built with craft"
-          description="A curated set of applications, design systems, and developer tools. Select any project to inspect its architecture and engineering notes."
+          description="Full-stack web applications, low-level systems, and container infrastructure. Select any project to inspect its architecture and engineering notes."
         />
 
         {/* Category Filter Tabs */}

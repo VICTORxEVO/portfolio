@@ -19,7 +19,8 @@ export interface Project {
   category: Exclude<ProjectCategory, "All">;
   year: string;
   role: string;
-  status: "Open Source" | "Full-Stack" | "Systems";
+  /** Context shown on the card: personal project, or 1337 project with team size. */
+  status: string;
   summary: string;
   description: string;
   architecture: string;
@@ -92,8 +93,8 @@ export const profile: Profile = {
   currentFocus: "Next.js, TypeScript, Node.js/Express, Django & PostgreSQL",
   yearsOfCraft: "2023 — 2026",
   aboutParagraphs: [
-    "I'm a 22-year-old software engineering student at 1337 Coding School (UM6P) in Morocco. Through 1337's peer-to-peer Common Core and full-stack product builds, I've developed a strong foundation spanning low-level C/C++ systems, containerized infrastructure, and modern web applications.",
-    "Recently I built PC Craft—a full-stack PC hardware store and 8-slot compatibility builder with Next.js 15, Express 5, Prisma, and PostgreSQL—and Atlas Walk, a trilingual (EN/FR/AR) Django 5.2 e-commerce platform backed by 141 automated tests. I speak Arabic (native), French, and English, and I'm available immediately for a 4 to 6 month Full-Stack or Backend internship.",
+    "I'm a software engineering student at 1337 Coding School (UM6P) in Morocco. Through 1337's peer-to-peer Common Core and full-stack product builds, I've developed a strong foundation spanning low-level C/C++ systems, containerized infrastructure, and modern web applications.",
+    "Recently I built PC Craft—a full-stack PC hardware store and 8-slot compatibility builder with Next.js 15, Express 5, Prisma, and PostgreSQL—and Atlas Walk, a trilingual (EN/FR/AR) Django 5.2 e-commerce platform backed by 141 automated tests. I speak Arabic (native), with a basic level in French and English, and I'm available immediately for a 4 to 6 month Full-Stack or Backend internship.",
   ],
   principles: [
     {
@@ -109,7 +110,7 @@ export const profile: Profile = {
     {
       title: "Systems mindset",
       detail:
-        "Grounded in C/C++ internals, HTTP protocols, Linux, and Docker container orchestration.",
+        "Grounded in C/C++ internals, HTTP protocols, Linux, and multi-container Docker Compose setups.",
     },
   ],
   socials: [
@@ -181,8 +182,8 @@ export const skillGroups: SkillGroup[] = [
       "Git",
       "Automated Testing",
       "Arabic (Native)",
-      "French",
-      "English",
+      "French (Basic)",
+      "English (Basic)",
     ],
   },
 ];
@@ -203,7 +204,7 @@ export const projects: Project[] = [
     category: "Full-Stack",
     year: "2026",
     role: "Full-Stack Developer",
-    status: "Full-Stack",
+    status: "Personal Project",
     featured: true,
     summary:
       "TypeScript e-commerce platform built with Next.js 15, React 19, Express 5, Prisma, and PostgreSQL 16 (Docker), featuring a shared hardware compatibility engine.",
@@ -241,9 +242,9 @@ export const projects: Project[] = [
     tagline:
       "Modular 6-app trilingual e-commerce platform in English, French, and Arabic (RTL) with Stripe Checkout.",
     category: "Full-Stack",
-    year: "2025",
+    year: "2026",
     role: "Full-Stack & Backend Developer",
-    status: "Full-Stack",
+    status: "Personal Project",
     featured: true,
     summary:
       "Built with Python, Django 5.2, Vanilla JS, and CSS logical properties—featuring variant-level stock, verified-buyer reviews, and 141 automated tests.",
@@ -279,12 +280,12 @@ export const projects: Project[] = [
       "Concurrent HTTP/1.1 web server engineered from scratch in standard C++98.",
     category: "Systems",
     year: "2025",
-    role: "Systems Programmer",
-    status: "Systems",
+    role: "Systems Programmer · Team of 3",
+    status: "1337 · Team of 3",
     summary:
-      "Designed and implemented the core networking architecture to reliably receive, parse, route, and respond to concurrent HTTP requests.",
+      "Built with a team of three: a server core that reliably receives, parses, routes, and responds to concurrent HTTP requests.",
     description:
-      "Built without high-level web frameworks to master TCP/IP socket programming, non-blocking I/O multiplexing, and HTTP protocol semantics from the ground up.",
+      "A 1337 team project built without high-level web frameworks to master TCP/IP socket programming, non-blocking I/O multiplexing, and HTTP protocol semantics from the ground up.",
     architecture:
       "Event-driven C++98 socket server handling concurrent client connections, incremental HTTP request parsing, static/CGI response generation, and error handling.",
     highlights: [
@@ -304,28 +305,28 @@ export const projects: Project[] = [
     id: "inception",
     title: "Complete Docker Web Infrastructure",
     tagline:
-      "Multi-container web stack orchestrating NGINX, WordPress, MariaDB, and Redis with Docker Compose.",
+      "Multi-container web stack running NGINX, WordPress, MariaDB, Redis, and FTP with Docker Compose.",
     category: "Tools",
     year: "2025",
     role: "Infrastructure Engineer",
-    status: "Open Source",
+    status: "1337 Project",
     summary:
       "Designed and deployed an isolated, containerized web infrastructure with custom Dockerfiles, TLS termination, and Redis caching.",
     description:
       "Inception orchestrates a production-style multi-service web environment where each service runs in its own hardened container connected over a private Docker network.",
     architecture:
-      "Docker Compose setup coordinating an NGINX reverse proxy, WordPress application container, MariaDB relational database, and Redis object cache.",
+      "Docker Compose setup coordinating an NGINX reverse proxy, WordPress application container, MariaDB relational database, Redis object cache, and an FTP server for the site's files.",
     highlights: [
       "Isolated service containers built from custom Dockerfiles with persistent volumes.",
       "NGINX entry point routing requests cleanly to WordPress and PHP-FPM.",
       "Integrated Redis caching layer to accelerate backend database performance.",
     ],
     metrics: [
-      { label: "Containers", value: "4 Services" },
+      { label: "Containers", value: "5 Services" },
       { label: "Cache Layer", value: "Redis" },
       { label: "Orchestration", value: "Compose" },
     ],
-    tech: ["Docker", "Docker Compose", "NGINX", "WordPress", "MariaDB", "Redis"],
+    tech: ["Docker", "Docker Compose", "NGINX", "WordPress", "MariaDB", "Redis", "FTP"],
     repoUrl: "https://github.com/VICTORxEVO/inception",
   },
   {
@@ -335,10 +336,10 @@ export const projects: Project[] = [
       "Custom Bash-like command-line interpreter built from scratch in C.",
     category: "Systems",
     year: "2024",
-    role: "Systems Programmer",
-    status: "Systems",
+    role: "Systems Programmer · Team of 2",
+    status: "1337 · Team of 2",
     summary:
-      "A Unix shell interpreter implementing command parsing, process execution, pipelines, redirections, and environment variable management.",
+      "Built in a pair: a Unix shell interpreter implementing command parsing, process execution, pipelines, redirections, and environment variable management.",
     description:
       "Built in C to explore how POSIX shells tokenize input, manage file descriptors, fork child processes, and handle signals.",
     architecture:
@@ -369,7 +370,7 @@ export const experience: ExperienceItem[] = [
     summary:
       "Peer-to-peer, project-driven software engineering curriculum (42 Network) covering systems programming, algorithms, networking, containerization, and full-stack web architecture.",
     highlights: [
-      "Engineered low-level systems in C and C++98 including a custom Bash-like shell (minishell) and a concurrent HTTP/1.1 web server (webserv).",
+      "Built low-level systems in C and C++98 in team projects, including a custom Bash-like shell (minishell, pair) and a concurrent HTTP/1.1 web server (webserv, team of 3).",
       "Designed and deployed multi-container Docker infrastructure (NGINX, WordPress, MariaDB, Redis).",
       "Built full-stack web platforms in TypeScript (Next.js 15, Express 5, Prisma, PostgreSQL) and Python (Django 5.2, Stripe, 141 automated tests).",
       "Seeking a 4 to 6 month end-of-studies internship as a Full-Stack or Backend Web Developer with an internship agreement provided by 1337.",

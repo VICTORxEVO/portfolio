@@ -4,6 +4,7 @@ import { useState } from "react";
 import { ArrowUpRight, Check, Copy, Mail } from "lucide-react";
 import { profile, type SocialLink } from "@/data/portfolio";
 import { SectionHeader } from "@/components/SectionHeader";
+import { useShortcutLabel } from "@/components/ShortcutKey";
 
 function SocialIcon({ icon }: { icon: SocialLink["icon"] }) {
   switch (icon) {
@@ -32,6 +33,7 @@ function SocialIcon({ icon }: { icon: SocialLink["icon"] }) {
 
 export function ContactSection() {
   const [copied, setCopied] = useState(false);
+  const shortcut = useShortcutLabel();
 
   const handleCopy = async () => {
     try {
@@ -54,7 +56,7 @@ export function ContactSection() {
         index="04"
         eyebrow="Contact"
         title="Let's build something together"
-        description="Whether you're hiring for an engineering team, planning a product, or just want to connect, my inbox is open."
+        description="Hiring a Full-Stack or Backend intern for 4 to 6 months, or just want to connect? My inbox is open."
       />
 
       <div className="surface-card rounded-2xl p-7 sm:p-10">
@@ -65,7 +67,7 @@ export function ContactSection() {
             </p>
             <a
               href={`mailto:${profile.email}`}
-              className="mt-2 block text-2xl font-bold tracking-tight text-primary transition-colors hover:text-accent sm:text-3xl"
+              className="mt-2 block text-lg font-bold tracking-tight text-primary transition-colors [overflow-wrap:anywhere] hover:text-accent sm:text-3xl"
             >
               {profile.email}
             </a>
@@ -151,7 +153,7 @@ export function ContactSection() {
         <p>
           © 2026 {profile.name}. Crafted with Next.js &amp; TypeScript.
         </p>
-        <p className="flex items-center gap-2">
+        <p className="hidden items-center gap-2 md:flex">
           <span>Quick navigation:</span>
           <kbd
             className="rounded border px-1.5 py-0.5 text-[11px] text-secondary"
@@ -160,7 +162,7 @@ export function ContactSection() {
               borderColor: "var(--border-subtle)",
             }}
           >
-            ⌘K
+            {shortcut}
           </kbd>
         </p>
       </footer>

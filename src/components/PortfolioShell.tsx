@@ -22,6 +22,8 @@ export function PortfolioShell() {
     const handleKeyDown = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
+        // Only one overlay at a time: the palette replaces an open project drawer.
+        setSelectedProject(null);
         setPaletteOpen((prev) => !prev);
       }
     };
@@ -41,7 +43,12 @@ export function PortfolioShell() {
         </a>
 
         <AmbientGlow />
-        <Navbar onOpenCommandPalette={() => setPaletteOpen(true)} />
+        <Navbar
+          onOpenCommandPalette={() => {
+            setSelectedProject(null);
+            setPaletteOpen(true);
+          }}
+        />
         <ScrollIndexRail />
 
         <main

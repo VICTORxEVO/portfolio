@@ -102,7 +102,7 @@ function CommandPaletteDialog({
       {
         id: "action-toggle-theme",
         group: "Actions",
-        label: `Switch to ${theme === "dark" ? "Warm Paper Light" : "Obsidian Dark"} theme`,
+        label: `Switch to ${theme === "dark" ? "light" : "dark"} theme`,
         hint: "Theme",
         keywords: "theme dark light mode appearance",
         onSelect: () => {
@@ -290,7 +290,7 @@ function CommandPaletteDialog({
           style={{ borderColor: "var(--border-subtle)" }}
         >
           <span>↑↓ Navigate · ↵ Select</span>
-          <span>Obsidian Portfolio</span>
+          <span>Esc to close</span>
         </div>
       </div>
     </div>

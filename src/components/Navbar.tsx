@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Command, Menu, Moon, Sun, X } from "lucide-react";
 import { navItems, profile } from "@/data/portfolio";
 import { useTheme } from "@/components/ThemeProvider";
+import { useShortcutLabel } from "@/components/ShortcutKey";
 
 interface NavbarProps {
   onOpenCommandPalette: () => void;
@@ -12,6 +13,7 @@ interface NavbarProps {
 export function Navbar({ onOpenCommandPalette }: NavbarProps) {
   const { theme, toggleTheme } = useTheme();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const shortcut = useShortcutLabel();
 
   return (
     <header
@@ -70,8 +72,8 @@ export function Navbar({ onOpenCommandPalette }: NavbarProps) {
           >
             <Command className="h-3.5 w-3.5 text-accent" />
             <span className="hidden sm:inline">Menu</span>
-            <kbd className="rounded bg-elevated px-1.5 py-0.5 text-[10px] text-muted">
-              ⌘K
+            <kbd className="hidden rounded bg-elevated px-1.5 py-0.5 text-[10px] text-muted md:inline">
+              {shortcut}
             </kbd>
           </button>
 

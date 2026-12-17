@@ -46,7 +46,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className="min-h-full bg-canvas text-primary font-sans">
+      {/* Browser extensions often add attributes to <body>; don't flag them as hydration errors. */}
+      <body
+        className="min-h-full bg-canvas text-primary font-sans"
+        suppressHydrationWarning
+      >
         {children}
       </body>
     </html>
