@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#121216" stroke="#e08a4b" stroke-width="3.5" />
+  <text
+    x="32"
+    y="29"
+    text-anchor="middle"
+    font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+    font-weight="800"
+    font-size="21"
+    letter-spacing="1"
+    fill="#f4f3ef"
+  >
+    YS
+  </text>
+  <text
+    x="32"
+    y="49"
+    text-anchor="middle"
+    font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+    font-weight="700"
+    font-size="16"
+    letter-spacing="1.2"
+    fill="#e08a4b"
+  >
+    DEV
+  </text>
+</svg>
