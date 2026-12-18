@@ -140,11 +140,10 @@ export const skillGroups: SkillGroup[] = [
     title: "Languages",
     items: [
       "TypeScript",
-      "JavaScript (ES6+)",
+      "JavaScript",
       "Python",
       "C",
       "C++",
-      "HTML5 / CSS3",
       "Bash",
     ],
   },
