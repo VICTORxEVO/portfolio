@@ -55,7 +55,8 @@
   --color-muted: var(--text-muted);
   --color-accent: var(--accent);
   --color-accent-bright: var(--accent-bright);
-  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
 }
 
@@ -74,6 +75,13 @@ body {
   font-family: var(--font-sans);
   overflow-x: hidden;
   transition: background-color 220ms ease, color 220ms ease;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
 }
 
 ::selection {
