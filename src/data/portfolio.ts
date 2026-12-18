@@ -81,20 +81,20 @@ export const profile: Profile = {
   monogram: "YS",
   role: "Full-Stack & Backend Software Engineer",
   tagline:
-    "1337 Coding School (UM6P) software engineering student building full-stack TypeScript & Python web applications, resilient REST APIs, and low-level systems.",
+    "Full-Stack Developer trained at 1337 Coding School (UM6P), combining modern web technologies (Next.js, React, TypeScript, Express, Django, PostgreSQL) with systems programming.",
   location: "Kenitra, Morocco",
   timezone: "Africa/Casablanca",
   email: "ysbai-jo.pro@outlook.com",
   resumeUrl: "/resume.pdf",
   availability: {
-    label: "Seeking 4–6 month end-of-studies internship (1337 agreement)",
+    label: "Available immediately · 4–6 month internship (1337 agreement)",
     available: true,
   },
   currentFocus: "Next.js, TypeScript, Node.js/Express, Django & PostgreSQL",
   yearsOfCraft: "2023 — 2026",
   aboutParagraphs: [
-    "I'm a software engineering student at 1337 Coding School (UM6P) in Morocco. Through 1337's peer-to-peer Common Core and full-stack product builds, I've developed a strong foundation spanning low-level C/C++ systems, containerized infrastructure, and modern web applications.",
-    "Recently I built PC Craft—a full-stack PC hardware store and 8-slot compatibility builder with Next.js 15, Express 5, Prisma, and PostgreSQL—and Atlas Walk, a trilingual (EN/FR/AR) Django 5.2 e-commerce platform backed by 141 automated tests. I speak Arabic (native), with a basic level in French and English, and I'm available immediately for a 4 to 6 month Full-Stack or Backend internship.",
+    "I'm a software engineering student at 1337 Coding School (UM6P) in Morocco, combining modern web technologies with systems programming. Through 1337's peer-to-peer Common Core and full-stack product builds, I focus on delivering clean, reliable solutions from concept to deployment.",
+    "Recently I built PC Craft—a full-stack PC hardware store and 8-slot compatibility builder with Next.js 15, Express 5, Prisma, and PostgreSQL—and Atlas Walk, a trilingual (EN/FR/AR) Django 5.2 e-commerce platform backed by 141 automated tests. I speak Arabic (native), English (Upper-Intermediate), and French (Intermediate), and I'm available immediately for a 4 to 6 month Full-Stack or Backend internship.",
   ],
   principles: [
     {
@@ -181,9 +181,11 @@ export const skillGroups: SkillGroup[] = [
       "Linux",
       "Git",
       "Automated Testing",
+      "Bash Scripting",
+      "AI-assisted coding",
       "Arabic (Native)",
-      "French (Basic)",
-      "English (Basic)",
+      "English (Upper-Intermediate)",
+      "French (Intermediate)",
     ],
   },
 ];
