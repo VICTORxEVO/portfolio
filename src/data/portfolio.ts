@@ -94,7 +94,7 @@ export const profile: Profile = {
   yearsOfCraft: "2023 — 2026",
   aboutParagraphs: [
     "I'm a software engineering student at 1337 Coding School (UM6P) in Morocco, combining modern web technologies with systems programming. Through 1337's peer-to-peer Common Core and full-stack product builds, I focus on delivering clean, reliable solutions from concept to deployment.",
-    "Recently I built PC Craft—a full-stack PC hardware store and 8-slot compatibility builder with Next.js 15, Express 5, Prisma, and PostgreSQL—and Atlas Walk, a trilingual (EN/FR/AR) Django 5.2 e-commerce platform backed by 141 automated tests. I speak Arabic (native), English (Upper-Intermediate), and French (Intermediate), and I'm available immediately for a 4 to 6 month Full-Stack or Backend internship.",
+    "Recently I built PC Craft—a full-stack PC hardware store and 8-slot compatibility builder with Next.js, Express, Prisma, and PostgreSQL—and Atlas Walk, a trilingual (EN/FR/AR) Django e-commerce platform backed by 141 automated tests. I speak Arabic (native), English (Upper-Intermediate), and French (Intermediate), and I'm available immediately for a 4 to 6 month Full-Stack or Backend internship.",
   ],
   principles: [
     {
@@ -150,8 +150,8 @@ export const skillGroups: SkillGroup[] = [
   {
     title: "Frontend & UI",
     items: [
-      "Next.js 15",
-      "React 19",
+      "Next.js",
+      "React",
       "Tailwind CSS",
       "TanStack Query",
       "Zustand",
@@ -162,8 +162,8 @@ export const skillGroups: SkillGroup[] = [
     title: "Backend & Data",
     items: [
       "Node.js",
-      "Express 5",
-      "Django 5.2",
+      "Express",
+      "Django",
       "REST APIs",
       "JWT Authentication",
       "Zod",
@@ -208,11 +208,11 @@ export const projects: Project[] = [
     status: "Personal Project",
     featured: true,
     summary:
-      "TypeScript e-commerce platform built with Next.js 15, React 19, Express 5, Prisma, and PostgreSQL 16 (Docker), featuring a shared hardware compatibility engine.",
+      "TypeScript e-commerce platform built with Next.js, React, Express, Prisma, and PostgreSQL 16 (Docker), featuring a shared hardware compatibility engine.",
     description:
       "PC Craft is a complete PC parts store and custom configurator. Users can assemble builds across 8 component slots with real-time compatibility validation (CPU sockets, RAM generation, case form factors, and PSU wattage) while browsing specs filtered directly on PostgreSQL JSONB columns.",
     architecture:
-      "Next.js 15 + React 19 front end with TanStack Query and Zustand, paired with an Express 5 REST API, Prisma ORM, PostgreSQL 16 (Docker) with GIN-indexed JSONB specs, Helmet, rate limiting, and Zod validation.",
+      "Next.js + React front end with TanStack Query and Zustand, paired with an Express REST API, Prisma ORM, PostgreSQL 16 (Docker) with GIN-indexed JSONB specs, Helmet, rate limiting, and Zod validation.",
     highlights: [
       "Interactive 8-slot PC builder with live compatibility checks shared between front end and back end.",
       "JWT authentication in HTTP-only cookies with rotated multi-device refresh tokens and role-based admin access.",
@@ -224,10 +224,10 @@ export const projects: Project[] = [
       { label: "Auth", value: "JWT + Refresh" },
     ],
     tech: [
-      "Next.js 15",
-      "React 19",
+      "Next.js",
+      "React",
       "TypeScript",
-      "Express 5",
+      "Express",
       "Prisma",
       "PostgreSQL 16",
       "Tailwind CSS",
@@ -248,11 +248,11 @@ export const projects: Project[] = [
     status: "Personal Project",
     featured: true,
     summary:
-      "Built with Python, Django 5.2, Vanilla JS, and CSS logical properties—featuring variant-level stock, verified-buyer reviews, and 141 automated tests.",
+      "Built with Python, Django, Vanilla JS, and CSS logical properties—featuring variant-level stock, verified-buyer reviews, and 141 automated tests.",
     description:
       "Atlas Walk is a modular 6-app Django store (catalog, cart, accounts, orders, reviews, favorites) supporting seamless English, French, and RTL Arabic layouts. It pairs a progressively enhanced Fetch API UI and light/dark themes with a strict, transactional back end.",
     architecture:
-      "Django 5.2 modular architecture with N+1-free product queries, server-side pricing in Decimal, Stripe Checkout (test mode) with verified webhook signatures and idempotent order payment, plus a custom Django Admin sales dashboard.",
+      "Django modular architecture with N+1-free product queries, server-side pricing in Decimal, Stripe Checkout (test mode) with verified webhook signatures and idempotent order payment, plus a custom Django Admin sales dashboard.",
     highlights: [
       "Trilingual support (EN / FR / AR) with full RTL layout powered by CSS logical properties.",
       "Variant-level stock tracking, session cart, wishlist, verified-buyer reviews, and Stripe webhook verification.",
@@ -265,7 +265,7 @@ export const projects: Project[] = [
     ],
     tech: [
       "Python",
-      "Django 5.2",
+      "Django",
       "Stripe API",
       "SQLite",
       "Vanilla JS",
@@ -373,7 +373,7 @@ export const experience: ExperienceItem[] = [
     highlights: [
       "Built low-level systems in C and C++98 in team projects, including a custom Bash-like shell (minishell, pair) and a concurrent HTTP/1.1 web server (webserv, team of 3).",
       "Designed and deployed multi-container Docker infrastructure (NGINX, WordPress, MariaDB, Redis).",
-      "Built full-stack web platforms in TypeScript (Next.js 15, Express 5, Prisma, PostgreSQL) and Python (Django 5.2, Stripe, 141 automated tests).",
+      "Built full-stack web platforms in TypeScript (Next.js, Express, Prisma, PostgreSQL) and Python (Django, Stripe, 141 automated tests).",
       "Seeking a 4 to 6 month end-of-studies internship as a Full-Stack or Backend Web Developer with an internship agreement provided by 1337.",
     ],
     tech: [
