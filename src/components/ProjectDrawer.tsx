@@ -2,7 +2,8 @@
 
 import { useEffect } from "react";
 import { ArrowUpRight, CheckCircle2, FolderGit2, X } from "lucide-react";
-import type { Project } from "@/data/portfolio";
+import { getPortfolioContent, type Project } from "@/data/portfolio";
+import { useLocale } from "@/components/LocaleProvider";
 
 interface ProjectDrawerProps {
   project: Project | null;
@@ -10,6 +11,9 @@ interface ProjectDrawerProps {
 }
 
 export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
+  const { locale } = useLocale();
+  const { ui } = getPortfolioContent(locale);
+
   useEffect(() => {
     if (!project) return;
 
@@ -41,7 +45,7 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
       {/* Backdrop */}
       <button
         type="button"
-        aria-label="Close project details"
+        aria-label={ui.drawer.close}
         onClick={onClose}
         className="fixed inset-0 bg-black/65 backdrop-blur-xs transition-opacity"
       />
@@ -65,7 +69,7 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
                 color: "var(--accent)",
               }}
             >
-              {project.category}
+              {ui.projects.categoryLabels[project.category]}
             </span>
             <span className="text-muted">{project.year}</span>
             <span className="text-muted">·</span>
@@ -75,7 +79,7 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close drawer"
+            aria-label={ui.drawer.close}
             className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border text-secondary transition-colors hover:border-accent hover:text-primary"
             style={{
               backgroundColor: "var(--bg-elevated)",
@@ -119,21 +123,21 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
         <div className="mt-7 space-y-6 text-sm leading-relaxed text-secondary">
           <div>
             <h4 className="mb-2 font-mono text-xs uppercase tracking-widest text-muted">
-              Overview
+              {ui.drawer.overview}
             </h4>
             <p>{project.description}</p>
           </div>
 
           <div>
             <h4 className="mb-2 font-mono text-xs uppercase tracking-widest text-muted">
-              Architecture
+              {ui.drawer.architecture}
             </h4>
             <p>{project.architecture}</p>
           </div>
 
           <div>
             <h4 className="mb-3 font-mono text-xs uppercase tracking-widest text-muted">
-              Key Highlights
+              {ui.drawer.highlights}
             </h4>
             <ul className="space-y-2.5">
               {project.highlights.map((item) => (
@@ -147,7 +151,7 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
 
           <div>
             <h4 className="mb-3 font-mono text-xs uppercase tracking-widest text-muted">
-              Stack
+              {ui.drawer.stack}
             </h4>
             <ul className="flex flex-wrap gap-2">
               {project.tech.map((tech) => (
@@ -182,7 +186,7 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
                 color: "var(--accent-contrast)",
               }}
             >
-              <span>Visit Live Project</span>
+              <span>{ui.drawer.visitLive}</span>
               <ArrowUpRight className="h-4 w-4" />
             </a>
           )}
@@ -198,7 +202,7 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
               }}
             >
               <FolderGit2 className="h-4 w-4 text-accent" />
-              <span>View Source</span>
+              <span>{ui.drawer.viewSource}</span>
             </a>
           )}
         </div>

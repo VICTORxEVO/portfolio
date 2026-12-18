@@ -1,20 +1,26 @@
+"use client";
+
 import { ArrowUpRight } from "lucide-react";
-import { experience } from "@/data/portfolio";
+import { getPortfolioContent } from "@/data/portfolio";
+import { useLocale } from "@/components/LocaleProvider";
 import { SectionHeader } from "@/components/SectionHeader";
 
 export function ExperienceTimeline() {
+  const { locale } = useLocale();
+  const { experience, ui } = getPortfolioContent(locale);
+
   return (
     <section
       id="experience"
-      aria-label="Experience timeline"
+      aria-label={ui.education.eyebrow}
       className="scroll-mt-24 border-t py-20"
       style={{ borderColor: "var(--border-subtle)" }}
     >
       <SectionHeader
         index="03"
-        eyebrow="Education"
-        title="Where I've trained & built"
-        description="My software engineering curriculum at 1337 Coding School (UM6P) and the technical milestones behind my projects."
+        eyebrow={ui.education.eyebrow}
+        title={ui.education.title}
+        description={ui.education.description}
       />
 
       <div className="relative pl-6 sm:pl-8">

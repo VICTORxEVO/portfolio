@@ -6,13 +6,15 @@ import {
   Check,
   Copy,
   Hash,
+  Languages,
   Layers3,
   Moon,
   Search,
   Sun,
 } from "lucide-react";
-import { navItems, profile, projects, type Project } from "@/data/portfolio";
+import { getPortfolioContent, type Project } from "@/data/portfolio";
 import { useTheme } from "@/components/ThemeProvider";
+import { useLocale } from "@/components/LocaleProvider";
 
 interface CommandPaletteProps {
   open: boolean;
@@ -49,6 +51,8 @@ function CommandPaletteDialog({
   onSelectProject,
 }: Omit<CommandPaletteProps, "open">) {
   const { theme, toggleTheme } = useTheme();
+  const { locale, toggleLocale } = useLocale();
+  const { navItems, profile, projects, ui } = getPortfolioContent(locale);
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
   const [copied, setCopied] = useState(false);
@@ -58,9 +62,9 @@ function CommandPaletteDialog({
     const sectionItems: CommandItem[] = navItems.map((item) => ({
       id: `nav-${item.id}`,
       group: "Navigate",
-      label: `Jump to ${item.label}`,
+      label: `${ui.commandPalette.jumpTo} ${item.label}`,
       hint: item.index,
-      keywords: `${item.label} section navigate`,
+      keywords: `${item.label} section navigate aller`,
       onSelect: () => {
         onClose();
         document.getElementById(item.id)?.scrollIntoView({ behavior: "smooth" });
@@ -71,7 +75,7 @@ function CommandPaletteDialog({
       id: `project-${project.id}`,
       group: "Projects",
       label: project.title,
-      hint: project.category,
+      hint: ui.projects.categoryLabels[project.category],
       keywords: `${project.title} ${project.category} ${project.tech.join(" ")}`,
       onSelect: () => {
         onClose();
@@ -83,9 +87,11 @@ function CommandPaletteDialog({
       {
         id: "action-copy-email",
         group: "Actions",
-        label: copied ? "Email copied to clipboard" : `Copy email (${profile.email})`,
+        label: copied
+          ? ui.commandPalette.emailCopied
+          : `${ui.commandPalette.copyEmail} (${profile.email})`,
         hint: "Email",
-        keywords: "copy email contact mail",
+        keywords: "copy email contact mail copier",
         onSelect: async () => {
           try {
             await navigator.clipboard.writeText(profile.email);
@@ -100,11 +106,25 @@ function CommandPaletteDialog({
         },
       },
       {
+        id: "action-toggle-locale",
+        group: "Actions",
+        label: ui.commandPalette.switchLanguage,
+        hint: locale === "en" ? "FR" : "EN",
+        keywords: "language locale english french français anglais",
+        onSelect: () => {
+          toggleLocale();
+          onClose();
+        },
+      },
+      {
         id: "action-toggle-theme",
         group: "Actions",
-        label: `Switch to ${theme === "dark" ? "light" : "dark"} theme`,
+        label:
+          theme === "dark"
+            ? ui.commandPalette.switchToLight
+            : ui.commandPalette.switchToDark,
         hint: "Theme",
-        keywords: "theme dark light mode appearance",
+        keywords: "theme dark light mode appearance thème sombre clair",
         onSelect: () => {
           toggleTheme();
           onClose();
@@ -115,7 +135,7 @@ function CommandPaletteDialog({
         .map((social) => ({
           id: `social-${social.label}`,
           group: "Actions" as const,
-          label: `Open ${social.label}`,
+          label: `${ui.commandPalette.openSocial} ${social.label}`,
           hint: social.handle,
           keywords: `${social.label} ${social.handle} social profile`,
           onSelect: () => {
@@ -126,7 +146,21 @@ function CommandPaletteDialog({
     ];
 
     return [...sectionItems, ...projectItems, ...actionItems];
-  }, [copied, onClose, onSelectProject, theme, toggleTheme]);
+  }, [
+    copied,
+    locale,
+    navItems,
+    onClose,
+    onSelectProject,
+    profile.email,
+    profile.socials,
+    projects,
+    theme,
+    toggleLocale,
+    toggleTheme,
+    ui.commandPalette,
+    ui.projects.categoryLabels,
+  ]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -206,7 +240,7 @@ function CommandPaletteDialog({
               setQuery(e.target.value);
               setActiveIndex(0);
             }}
-            placeholder="Jump to section, open project, or run action..."
+            placeholder={ui.commandPalette.placeholder}
             className="w-full bg-transparent text-sm text-primary placeholder:text-muted focus:outline-none"
           />
           <kbd
@@ -224,7 +258,7 @@ function CommandPaletteDialog({
         <div className="max-h-80 overflow-y-auto p-2">
           {filtered.length === 0 ? (
             <p className="px-4 py-8 text-center font-mono text-xs text-muted">
-              No matching commands for &ldquo;{query}&rdquo;
+              {ui.commandPalette.noResults} &ldquo;{query}&rdquo;
             </p>
           ) : (
             <ul className="space-y-0.5">
@@ -259,6 +293,9 @@ function CommandPaletteDialog({
                           ) : (
                             <Copy className="h-3.5 w-3.5 text-accent" />
                           ))}
+                        {item.id === "action-toggle-locale" && (
+                          <Languages className="h-3.5 w-3.5 text-accent" />
+                        )}
                         {item.id === "action-toggle-theme" &&
                           (theme === "dark" ? (
                             <Sun className="h-3.5 w-3.5 text-accent" />
@@ -289,8 +326,8 @@ function CommandPaletteDialog({
           className="flex items-center justify-between border-t px-4 py-2.5 font-mono text-[11px] text-muted"
           style={{ borderColor: "var(--border-subtle)" }}
         >
-          <span>↑↓ Navigate · ↵ Select</span>
-          <span>Esc to close</span>
+          <span>{ui.commandPalette.footerHint}</span>
+          <span>Yassir Sbai Jouilil</span>
         </div>
       </div>
     </div>

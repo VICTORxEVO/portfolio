@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 import { ArrowUpRight, Check, Copy, Mail } from "lucide-react";
-import { profile, type SocialLink } from "@/data/portfolio";
+import { getPortfolioContent, type SocialLink } from "@/data/portfolio";
+import { useLocale } from "@/components/LocaleProvider";
 import { SectionHeader } from "@/components/SectionHeader";
-import { useShortcutLabel } from "@/components/ShortcutKey";
 
 function SocialIcon({ icon }: { icon: SocialLink["icon"] }) {
   switch (icon) {
@@ -32,8 +32,9 @@ function SocialIcon({ icon }: { icon: SocialLink["icon"] }) {
 }
 
 export function ContactSection() {
+  const { locale } = useLocale();
+  const { profile, ui } = getPortfolioContent(locale);
   const [copied, setCopied] = useState(false);
-  const shortcut = useShortcutLabel();
 
   const handleCopy = async () => {
     try {
@@ -48,26 +49,26 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      aria-label="Contact"
+      aria-label={ui.contact.eyebrow}
       className="scroll-mt-24 border-t py-20"
       style={{ borderColor: "var(--border-subtle)" }}
     >
       <SectionHeader
         index="04"
-        eyebrow="Contact"
-        title="Let's build something together"
-        description="Hiring a Full-Stack or Backend intern for 4 to 6 months, or just want to connect? My inbox is open."
+        eyebrow={ui.contact.eyebrow}
+        title={ui.contact.title}
+        description={ui.contact.description}
       />
 
       <div className="surface-card rounded-2xl p-7 sm:p-10">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
           <div>
             <p className="font-mono text-xs uppercase tracking-widest text-muted">
-              Direct Email
+              {ui.contact.directEmail}
             </p>
             <a
               href={`mailto:${profile.email}`}
-              className="mt-2 block text-lg font-bold tracking-tight text-primary transition-colors [overflow-wrap:anywhere] hover:text-accent sm:text-3xl"
+              className="mt-2 block text-2xl font-bold tracking-tight text-primary transition-colors hover:text-accent sm:text-3xl"
             >
               {profile.email}
             </a>
@@ -86,12 +87,12 @@ export function ContactSection() {
               {copied ? (
                 <>
                   <Check className="h-4 w-4" />
-                  <span>Copied to clipboard</span>
+                  <span>{ui.contact.copied}</span>
                 </>
               ) : (
                 <>
                   <Copy className="h-4 w-4" />
-                  <span>Copy email</span>
+                  <span>{ui.contact.copyEmail}</span>
                 </>
               )}
             </button>
@@ -104,7 +105,7 @@ export function ContactSection() {
                 borderColor: "var(--border-subtle)",
               }}
             >
-              <span>Open Mail App</span>
+              <span>{ui.contact.openMail}</span>
               <ArrowUpRight className="h-4 w-4 text-accent" />
             </a>
           </div>
@@ -151,10 +152,10 @@ export function ContactSection() {
         style={{ borderColor: "var(--border-subtle)" }}
       >
         <p>
-          © 2026 {profile.name}. Crafted with Next.js &amp; TypeScript.
+          © 2026 {profile.name}. {ui.contact.footerBuiltWith}
         </p>
-        <p className="hidden items-center gap-2 md:flex">
-          <span>Quick navigation:</span>
+        <p className="flex items-center gap-2">
+          <span>{ui.contact.quickNav}</span>
           <kbd
             className="rounded border px-1.5 py-0.5 text-[11px] text-secondary"
             style={{
@@ -162,7 +163,7 @@ export function ContactSection() {
               borderColor: "var(--border-subtle)",
             }}
           >
-            {shortcut}
+            ⌘K
           </kbd>
         </p>
       </footer>

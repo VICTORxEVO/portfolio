@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 import { Command, Menu, Moon, Sun, X } from "lucide-react";
-import { navItems, profile } from "@/data/portfolio";
+import { getPortfolioContent } from "@/data/portfolio";
 import { useTheme } from "@/components/ThemeProvider";
-import { useShortcutLabel } from "@/components/ShortcutKey";
+import { useLocale } from "@/components/LocaleProvider";
 
 interface NavbarProps {
   onOpenCommandPalette: () => void;
@@ -12,8 +12,9 @@ interface NavbarProps {
 
 export function Navbar({ onOpenCommandPalette }: NavbarProps) {
   const { theme, toggleTheme } = useTheme();
+  const { locale, toggleLocale } = useLocale();
+  const { navItems, profile, ui } = getPortfolioContent(locale);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const shortcut = useShortcutLabel();
 
   return (
     <header
@@ -71,16 +72,38 @@ export function Navbar({ onOpenCommandPalette }: NavbarProps) {
             }}
           >
             <Command className="h-3.5 w-3.5 text-accent" />
-            <span className="hidden sm:inline">Menu</span>
-            <kbd className="hidden rounded bg-elevated px-1.5 py-0.5 text-[10px] text-muted md:inline">
-              {shortcut}
+            <span className="hidden sm:inline">{ui.nav.menu}</span>
+            <kbd className="rounded bg-elevated px-1.5 py-0.5 text-[10px] text-muted">
+              ⌘K
             </kbd>
           </button>
 
           <button
             type="button"
+            onClick={toggleLocale}
+            aria-label={ui.nav.switchLanguage}
+            title={ui.nav.switchLanguage}
+            className="flex h-8 items-center gap-1 rounded-md border px-2 font-mono text-[11px] font-semibold tracking-wider text-secondary transition-colors hover:border-accent hover:text-primary"
+            style={{
+              backgroundColor: "var(--bg-surface)",
+              borderColor: "var(--border-subtle)",
+            }}
+          >
+            <span className={locale === "en" ? "text-accent" : "text-muted"}>
+              EN
+            </span>
+            <span className="text-muted">/</span>
+            <span className={locale === "fr" ? "text-accent" : "text-muted"}>
+              FR
+            </span>
+          </button>
+
+          <button
+            type="button"
             onClick={toggleTheme}
-            aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+            aria-label={
+              theme === "dark" ? ui.nav.switchThemeLight : ui.nav.switchThemeDark
+            }
             className="flex h-8 w-8 items-center justify-center rounded-md border text-secondary transition-colors hover:border-accent hover:text-primary"
             style={{
               backgroundColor: "var(--bg-surface)",
@@ -97,7 +120,7 @@ export function Navbar({ onOpenCommandPalette }: NavbarProps) {
           <button
             type="button"
             onClick={() => setMobileOpen((open) => !open)}
-            aria-label="Toggle navigation menu"
+            aria-label={ui.nav.toggleMenu}
             aria-expanded={mobileOpen}
             className="flex h-8 w-8 items-center justify-center rounded-md border text-secondary transition-colors hover:text-primary md:hidden"
             style={{

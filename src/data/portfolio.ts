@@ -1,3 +1,14 @@
+import type { Locale } from "@/components/LocaleProvider";
+import {
+  experienceFr,
+  navItemsFr,
+  profileFr,
+  projectsFr,
+  skillGroupsFr,
+  uiFr,
+  type UIStrings,
+} from "@/data/portfolio.fr";
+
 export type ProjectCategory = "All" | "Full-Stack" | "Systems" | "Tools";
 
 export interface SocialLink {
@@ -395,3 +406,104 @@ export const navItems = [
   { id: "experience", index: "03", label: "Education" },
   { id: "contact", index: "04", label: "Contact" },
 ] as const;
+
+export const uiEn: UIStrings = {
+  skipToContent: "Skip to content",
+  nav: {
+    menu: "Menu",
+    switchThemeLight: "Switch to light mode",
+    switchThemeDark: "Switch to dark mode",
+    switchLanguage: "Passer en Français",
+    toggleMenu: "Toggle navigation menu",
+  },
+  hero: {
+    viewProjects: "View Projects",
+    copyEmail: "Copy Email",
+    emailCopied: "Email Copied",
+    resume: "Resume",
+    baseAndTime: "Base & Local Time",
+    currentFocus: "Current Focus",
+    curriculum: "1337 UM6P",
+  },
+  about: {
+    eyebrow: "About",
+    title: "Engineering with intention",
+    stackHeading: "Technical Stack",
+    stackBadge: "Core Toolkit",
+  },
+  projects: {
+    eyebrow: "Selected Work",
+    title: "Projects built with craft",
+    description:
+      "A curated set of applications, infrastructure setups, and systems projects. Select any project to inspect its architecture and engineering notes.",
+    caseStudy: "Case Study",
+    code: "Code",
+    live: "Live",
+    categoryLabels: {
+      All: "All",
+      "Full-Stack": "Full-Stack",
+      Systems: "Systems",
+      Tools: "Tools",
+    },
+  },
+  drawer: {
+    close: "Close project details",
+    overview: "Overview",
+    architecture: "Architecture",
+    highlights: "Key Highlights",
+    stack: "Stack",
+    visitLive: "Visit Live Project",
+    viewSource: "View Source",
+  },
+  education: {
+    eyebrow: "Education",
+    title: "Where I've trained & built",
+    description:
+      "My software engineering curriculum at 1337 Coding School (UM6P) and the technical milestones behind my projects.",
+  },
+  contact: {
+    eyebrow: "Contact",
+    title: "Let's build something together",
+    description:
+      "Whether you're hiring for an engineering team, planning a product, or just want to connect, my inbox is open.",
+    directEmail: "Direct Email",
+    copyEmail: "Copy email",
+    copied: "Copied to clipboard",
+    openMail: "Open Mail App",
+    footerBuiltWith: "Crafted with Next.js & TypeScript.",
+    quickNav: "Quick navigation:",
+  },
+  commandPalette: {
+    placeholder: "Jump to section, open project, or run action...",
+    noResults: "No matching commands for",
+    jumpTo: "Jump to",
+    emailCopied: "Email copied to clipboard",
+    copyEmail: "Copy email",
+    switchToLight: "Switch to Warm Paper Light theme",
+    switchToDark: "Switch to Obsidian Dark theme",
+    switchLanguage: "Switch language to Français (FR)",
+    openSocial: "Open",
+    footerHint: "↑↓ Navigate · ↵ Select",
+  },
+};
+
+export function getPortfolioContent(locale: Locale) {
+  if (locale === "fr") {
+    return {
+      profile: profileFr,
+      skillGroups: skillGroupsFr,
+      projects: projectsFr,
+      experience: experienceFr,
+      navItems: navItemsFr,
+      ui: uiFr,
+    };
+  }
+  return {
+    profile,
+    skillGroups,
+    projects,
+    experience,
+    navItems,
+    ui: uiEn,
+  };
+}

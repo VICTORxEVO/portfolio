@@ -11,22 +11,28 @@ import {
   Layers,
   MapPin,
 } from "lucide-react";
-import { profile } from "@/data/portfolio";
+import { getPortfolioContent } from "@/data/portfolio";
+import { useLocale } from "@/components/LocaleProvider";
 
 export function BentoHero() {
+  const { locale } = useLocale();
+  const { profile, ui } = getPortfolioContent(locale);
   const [copied, setCopied] = useState(false);
   const [timeString, setTimeString] = useState<string>("--:--");
 
   useEffect(() => {
     const updateClock = () => {
       try {
-        const formatted = new Intl.DateTimeFormat("en-GB", {
-          hour: "2-digit",
-          minute: "2-digit",
-          timeZone: profile.timezone,
-          timeZoneName: "short",
-          hour12: false,
-        }).format(new Date());
+        const formatted = new Intl.DateTimeFormat(
+          locale === "fr" ? "fr-FR" : "en-GB",
+          {
+            hour: "2-digit",
+            minute: "2-digit",
+            timeZone: profile.timezone,
+            timeZoneName: "short",
+            hour12: false,
+          }
+        ).format(new Date());
         setTimeString(formatted);
       } catch {
         setTimeString(profile.timezone);
@@ -36,7 +42,7 @@ export function BentoHero() {
     updateClock();
     const timer = setInterval(updateClock, 30_000);
     return () => clearInterval(timer);
-  }, []);
+  }, [locale, profile.timezone]);
 
   const handleCopyEmail = async () => {
     try {
@@ -57,7 +63,6 @@ export function BentoHero() {
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
         {/* Primary Editorial Hero Card */}
         <div className="surface-card relative flex flex-col justify-between overflow-hidden rounded-2xl p-7 sm:p-10 lg:col-span-8">
-          {/* Subtle top-right copper corner hairline */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full opacity-25 blur-3xl"
@@ -65,7 +70,8 @@ export function BentoHero() {
           />
 
           <div className="relative z-10">
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border px-3 py-1 font-mono text-xs text-secondary"
+            <div
+              className="mb-6 inline-flex items-center gap-2 rounded-full border px-3 py-1 font-mono text-xs text-secondary"
               style={{
                 borderColor: "var(--border-subtle)",
                 backgroundColor: "var(--bg-elevated)",
@@ -105,7 +111,7 @@ export function BentoHero() {
                 color: "var(--accent-contrast)",
               }}
             >
-              <span>View Projects</span>
+              <span>{ui.hero.viewProjects}</span>
               <ArrowDownRight className="h-4 w-4" />
             </a>
 
@@ -121,12 +127,12 @@ export function BentoHero() {
               {copied ? (
                 <>
                   <Check className="h-4 w-4 text-accent" />
-                  <span>Email Copied</span>
+                  <span>{ui.hero.emailCopied}</span>
                 </>
               ) : (
                 <>
                   <Copy className="h-4 w-4 text-muted" />
-                  <span>Copy Email</span>
+                  <span>{ui.hero.copyEmail}</span>
                 </>
               )}
             </button>
@@ -138,7 +144,7 @@ export function BentoHero() {
               className="inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2.5 font-mono text-xs text-secondary transition-colors hover:text-primary"
             >
               <FileText className="h-3.5 w-3.5 text-accent" />
-              <span>Resume</span>
+              <span>{ui.hero.resume}</span>
               <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
           </div>
@@ -150,7 +156,7 @@ export function BentoHero() {
           <div className="surface-card flex flex-col justify-between rounded-2xl p-6">
             <div className="flex items-center justify-between">
               <span className="font-mono text-[11px] uppercase tracking-widest text-muted">
-                Base &amp; Local Time
+                {ui.hero.baseAndTime}
               </span>
               <MapPin className="h-4 w-4 text-accent" />
             </div>
@@ -170,7 +176,7 @@ export function BentoHero() {
           <div className="surface-card flex flex-col justify-between rounded-2xl p-6">
             <div className="flex items-center justify-between">
               <span className="font-mono text-[11px] uppercase tracking-widest text-muted">
-                Current Focus
+                {ui.hero.currentFocus}
               </span>
               <Layers className="h-4 w-4 text-accent" />
             </div>
@@ -183,7 +189,7 @@ export function BentoHero() {
                 className="mt-4 flex items-center justify-between border-t pt-3 font-mono text-xs"
                 style={{ borderColor: "var(--border-subtle)" }}
               >
-                <span className="text-muted">1337 UM6P</span>
+                <span className="text-muted">{ui.hero.curriculum}</span>
                 <span className="font-semibold text-accent">
                   {profile.yearsOfCraft}
                 </span>

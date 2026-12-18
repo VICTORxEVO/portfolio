@@ -1,18 +1,24 @@
-import { profile, skillGroups } from "@/data/portfolio";
+"use client";
+
+import { getPortfolioContent } from "@/data/portfolio";
+import { useLocale } from "@/components/LocaleProvider";
 import { SectionHeader } from "@/components/SectionHeader";
 
 export function AboutSection() {
+  const { locale } = useLocale();
+  const { profile, skillGroups, ui } = getPortfolioContent(locale);
+
   return (
     <section
       id="about"
-      aria-label="About and skills"
+      aria-label={ui.about.eyebrow}
       className="scroll-mt-24 border-t py-20"
       style={{ borderColor: "var(--border-subtle)" }}
     >
       <SectionHeader
         index="01"
-        eyebrow="About"
-        title="Engineering with intention"
+        eyebrow={ui.about.eyebrow}
+        title={ui.about.title}
       />
 
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
@@ -45,10 +51,10 @@ export function AboutSection() {
         <div className="surface-card rounded-2xl p-6 lg:col-span-5">
           <div className="mb-5 flex items-center justify-between">
             <span className="font-mono text-xs uppercase tracking-widest text-muted">
-              Technical Stack
+              {ui.about.stackHeading}
             </span>
             <span className="font-mono text-[11px] text-accent">
-              Core Toolkit
+              {ui.about.stackBadge}
             </span>
           </div>
 

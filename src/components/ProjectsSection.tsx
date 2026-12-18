@@ -3,11 +3,12 @@
 import { useState } from "react";
 import { ArrowUpRight, FolderGit2, Layers3 } from "lucide-react";
 import {
+  getPortfolioContent,
   projectCategories,
-  projects,
   type Project,
   type ProjectCategory,
 } from "@/data/portfolio";
+import { useLocale } from "@/components/LocaleProvider";
 import { SectionHeader } from "@/components/SectionHeader";
 
 interface ProjectsSectionProps {
@@ -15,6 +16,8 @@ interface ProjectsSectionProps {
 }
 
 export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
+  const { locale } = useLocale();
+  const { projects, ui } = getPortfolioContent(locale);
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>("All");
 
   const filtered =
@@ -25,16 +28,16 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
   return (
     <section
       id="projects"
-      aria-label="Selected projects"
+      aria-label={ui.projects.eyebrow}
       className="scroll-mt-24 border-t py-20"
       style={{ borderColor: "var(--border-subtle)" }}
     >
       <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
         <SectionHeader
           index="02"
-          eyebrow="Selected Work"
-          title="Projects built with craft"
-          description="Full-stack web applications, low-level systems, and container infrastructure. Select any project to inspect its architecture and engineering notes."
+          eyebrow={ui.projects.eyebrow}
+          title={ui.projects.title}
+          description={ui.projects.description}
         />
 
         {/* Category Filter Tabs */}
@@ -64,7 +67,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                   color: isActive ? "var(--accent)" : "var(--text-secondary)",
                 }}
               >
-                {category}
+                {ui.projects.categoryLabels[category]}
               </button>
             );
           })}
@@ -90,7 +93,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                       color: "var(--accent)",
                     }}
                   >
-                    {project.category}
+                    {ui.projects.categoryLabels[project.category]}
                   </span>
                   <span className="text-muted">{project.year}</span>
                 </div>
@@ -163,7 +166,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                   className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-accent transition-opacity hover:opacity-80"
                 >
                   <Layers3 className="h-3.5 w-3.5" />
-                  <span>Case Study</span>
+                  <span>{ui.projects.caseStudy}</span>
                 </button>
 
                 <div className="flex items-center gap-3">
@@ -176,7 +179,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                       className="inline-flex items-center gap-1 font-mono text-xs text-secondary transition-colors hover:text-primary"
                     >
                       <FolderGit2 className="h-3.5 w-3.5" />
-                      <span>Code</span>
+                      <span>{ui.projects.code}</span>
                     </a>
                   )}
                   {project.liveUrl && (
@@ -187,7 +190,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                       aria-label={`${project.title} live site`}
                       className="inline-flex items-center gap-1 font-mono text-xs text-secondary transition-colors hover:text-primary"
                     >
-                      <span>Live</span>
+                      <span>{ui.projects.live}</span>
                       <ArrowUpRight className="h-3.5 w-3.5" />
                     </a>
                   )}
