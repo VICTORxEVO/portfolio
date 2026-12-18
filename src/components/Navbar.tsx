@@ -28,10 +28,10 @@ export function Navbar({ onOpenCommandPalette }: NavbarProps) {
         {/* Monogram + Name */}
         <a
           href="#top"
-          className="group flex items-center gap-3 text-sm font-semibold tracking-tight text-primary"
+          className="group flex shrink-0 items-center gap-3 whitespace-nowrap text-sm font-semibold tracking-tight text-primary"
         >
           <span
-            className="flex h-8 w-8 items-center justify-center rounded-md border font-mono text-xs font-bold tracking-wider transition-colors group-hover:border-accent"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border font-mono text-xs font-bold tracking-wider transition-colors group-hover:border-accent"
             style={{
               backgroundColor: "var(--accent-soft)",
               borderColor: "var(--accent-border)",
@@ -40,7 +40,7 @@ export function Navbar({ onOpenCommandPalette }: NavbarProps) {
           >
             {profile.monogram}
           </span>
-          <span className="hidden sm:inline">{profile.name}</span>
+          <span className="hidden lg:inline">{profile.name}</span>
         </a>
 
         {/* Desktop Nav */}
@@ -49,7 +49,7 @@ export function Navbar({ onOpenCommandPalette }: NavbarProps) {
             <a
               key={item.id}
               href={`#${item.id}`}
-              className="group flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm text-secondary transition-colors hover:text-primary"
+              className="group flex items-center gap-1.5 whitespace-nowrap rounded-md px-3 py-1.5 text-sm text-secondary transition-colors hover:text-primary"
             >
               <span className="font-mono text-[11px] text-muted transition-colors group-hover:text-accent">
                 {item.index}
