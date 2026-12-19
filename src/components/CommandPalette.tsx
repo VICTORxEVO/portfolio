@@ -215,14 +215,14 @@ function CommandPaletteDialog({
         type="button"
         aria-label="Close command palette"
         onClick={onClose}
-        className="fixed inset-0 bg-black/65 backdrop-blur-xs"
+        className="fixed inset-0 bg-black/60"
       />
 
       {/* Modal */}
       <div
-        className="relative z-10 w-full max-w-lg overflow-hidden rounded-2xl border shadow-2xl"
+        className="relative z-10 w-full max-w-lg overflow-hidden rounded-lg border"
         style={{
-          backgroundColor: "var(--bg-surface)",
+          backgroundColor: "var(--bg-canvas)",
           borderColor: "var(--border-strong)",
         }}
       >
@@ -231,7 +231,7 @@ function CommandPaletteDialog({
           className="flex items-center gap-3 border-b px-4 py-3.5"
           style={{ borderColor: "var(--border-subtle)" }}
         >
-          <Search className="h-4 w-4 shrink-0 text-accent" />
+          <Search className="h-4 w-4 shrink-0 text-muted" />
           <input
             ref={inputRef}
             type="text"
@@ -273,7 +273,7 @@ function CommandPaletteDialog({
                       className="flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-left text-sm transition-colors"
                       style={{
                         backgroundColor: isSelected
-                          ? "var(--accent-soft)"
+                          ? "var(--bg-elevated)"
                           : "transparent",
                         color: isSelected
                           ? "var(--text-primary)"
@@ -282,28 +282,28 @@ function CommandPaletteDialog({
                     >
                       <span className="flex items-center gap-2.5">
                         {item.group === "Navigate" && (
-                          <Hash className="h-3.5 w-3.5 text-accent" />
+                          <Hash className="h-3.5 w-3.5 text-muted" />
                         )}
                         {item.group === "Projects" && (
-                          <Layers3 className="h-3.5 w-3.5 text-accent" />
+                          <Layers3 className="h-3.5 w-3.5 text-muted" />
                         )}
                         {item.id === "action-copy-email" &&
                           (copied ? (
-                            <Check className="h-3.5 w-3.5 text-accent" />
+                            <Check className="h-3.5 w-3.5 text-muted" />
                           ) : (
-                            <Copy className="h-3.5 w-3.5 text-accent" />
+                            <Copy className="h-3.5 w-3.5 text-muted" />
                           ))}
                         {item.id === "action-toggle-locale" && (
-                          <Languages className="h-3.5 w-3.5 text-accent" />
+                          <Languages className="h-3.5 w-3.5 text-muted" />
                         )}
                         {item.id === "action-toggle-theme" &&
                           (theme === "dark" ? (
-                            <Sun className="h-3.5 w-3.5 text-accent" />
+                            <Sun className="h-3.5 w-3.5 text-muted" />
                           ) : (
-                            <Moon className="h-3.5 w-3.5 text-accent" />
+                            <Moon className="h-3.5 w-3.5 text-muted" />
                           ))}
                         {item.id.startsWith("social-") && (
-                          <ArrowUpRight className="h-3.5 w-3.5 text-accent" />
+                          <ArrowUpRight className="h-3.5 w-3.5 text-muted" />
                         )}
                         <span>{item.label}</span>
                       </span>
