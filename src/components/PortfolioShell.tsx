@@ -4,9 +4,8 @@ import { useEffect, useState } from "react";
 import { getPortfolioContent, type Project } from "@/data/portfolio";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { LocaleProvider, useLocale } from "@/components/LocaleProvider";
-import { AmbientGlow } from "@/components/AmbientGlow";
 import { Navbar } from "@/components/Navbar";
-import { ScrollIndexRail } from "@/components/ScrollIndexRail";
+import { SocialSideRail } from "@/components/SocialSideRail";
 import { BentoHero } from "@/components/BentoHero";
 import { AboutSection } from "@/components/AboutSection";
 import { ProjectsSection } from "@/components/ProjectsSection";
@@ -40,7 +39,7 @@ function PortfolioContent() {
   }, []);
 
   return (
-    <div className="bg-editorial-grid relative min-h-screen">
+    <div className="min-h-screen bg-canvas text-primary">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-black"
@@ -48,13 +47,12 @@ function PortfolioContent() {
         {ui.skipToContent}
       </a>
 
-      <AmbientGlow />
-      <Navbar onOpenCommandPalette={() => setPaletteOpen(true)} />
-      <ScrollIndexRail />
+      <Navbar />
+      <SocialSideRail />
 
       <main
         id="main-content"
-        className="relative z-10 mx-auto max-w-5xl px-5 sm:px-8"
+        className="mx-auto max-w-[80rem] px-6 sm:px-10 xl:pl-20 xl:pr-12"
       >
         <BentoHero />
         <AboutSection />
