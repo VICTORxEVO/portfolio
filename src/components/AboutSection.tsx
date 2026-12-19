@@ -12,7 +12,7 @@ export function AboutSection() {
     <section
       id="about"
       aria-label={ui.about.eyebrow}
-      className="scroll-mt-24 border-t py-20"
+      className="scroll-mt-20 border-t py-24"
       style={{ borderColor: "var(--border-subtle)" }}
     >
       <SectionHeader
@@ -21,40 +21,21 @@ export function AboutSection() {
         title={ui.about.title}
       />
 
-      <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-12 md:grid-cols-12">
         {/* Narrative & Principles */}
-        <div className="space-y-6 lg:col-span-7">
-          <div className="space-y-4 text-base leading-relaxed text-secondary">
+        <div className="space-y-6 md:col-span-7">
+          <div className="space-y-4 text-sm leading-relaxed text-secondary sm:text-base">
             {profile.aboutParagraphs.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
-
-          <div className="grid grid-cols-1 gap-3 pt-2 sm:grid-cols-3">
-            {profile.principles.map((principle) => (
-              <div
-                key={principle.title}
-                className="surface-card rounded-xl p-4"
-              >
-                <h3 className="text-sm font-semibold text-primary">
-                  {principle.title}
-                </h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-secondary">
-                  {principle.detail}
-                </p>
-              </div>
-            ))}
-          </div>
         </div>
 
-        {/* Grouped Skills Matrix */}
-        <div className="surface-card rounded-2xl p-6 lg:col-span-5">
-          <div className="mb-5 flex items-center justify-between">
-            <span className="font-mono text-xs uppercase tracking-widest text-muted">
+        {/* Borderless Grouped Skills */}
+        <div className="space-y-6 md:col-span-5">
+          <div className="flex items-center justify-between font-mono text-xs">
+            <span className="uppercase tracking-widest text-muted">
               {ui.about.stackHeading}
-            </span>
-            <span className="font-mono text-[11px] text-accent">
-              {ui.about.stackBadge}
             </span>
           </div>
 
@@ -68,11 +49,8 @@ export function AboutSection() {
                   {group.items.map((skill) => (
                     <li
                       key={skill}
-                      className="rounded-md border px-2.5 py-1 font-mono text-xs text-primary"
-                      style={{
-                        backgroundColor: "var(--bg-elevated)",
-                        borderColor: "var(--border-subtle)",
-                      }}
+                      className="rounded px-2 py-0.5 font-mono text-xs text-primary"
+                      style={{ backgroundColor: "var(--bg-surface)" }}
                     >
                       {skill}
                     </li>

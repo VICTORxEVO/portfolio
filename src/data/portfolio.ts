@@ -27,6 +27,12 @@ export interface Project {
   id: string;
   title: string;
   tagline: string;
+  /** Short label shown left of the dot in the projects timeline. */
+  timelineTitle?: string;
+  /** Essential key languages/frameworks shown on the timeline row (no +N truncation). */
+  timelineTech?: string[];
+  /** 1–2 line description shown right of the dot in the projects timeline. */
+  timelineSummary?: string;
   category: Exclude<ProjectCategory, "All">;
   year: string;
   role: string;
@@ -98,14 +104,14 @@ export const profile: Profile = {
   email: "ysbai-jo.pro@outlook.com",
   resumeUrl: "/resume.pdf",
   availability: {
-    label: "Available immediately · 4–6 month internship (1337 agreement)",
+    label: "Open to work",
     available: true,
   },
   currentFocus: "Next.js, TypeScript, Node.js/Express, Django & PostgreSQL",
   yearsOfCraft: "2023 — 2026",
   aboutParagraphs: [
     "I'm a software engineering student at 1337 Coding School (UM6P) in Morocco, combining modern web technologies with systems programming. Through 1337's peer-to-peer Common Core and full-stack product builds, I focus on delivering clean, reliable solutions from concept to deployment.",
-    "Recently I built PC Craft—a full-stack PC hardware store and 8-slot compatibility builder with Next.js, Express, Prisma, and PostgreSQL—and Atlas Walk, a trilingual (EN/FR/AR) Django e-commerce platform backed by 141 automated tests. I speak Arabic (native), English (Upper-Intermediate), and French (Intermediate), and I'm available immediately for a 4 to 6 month Full-Stack or Backend internship.",
+    "Recently I built PC Craft—a full-stack PC hardware store and 8-slot compatibility builder with Next.js, Express, Prisma, and PostgreSQL—and Atlas Walk, a trilingual (EN/FR/AR) Django e-commerce platform backed by an automated test suite. I speak Arabic (native), English (Upper-Intermediate), and French (Intermediate), and I'm available immediately for a 4 to 6 month Full-Stack or Backend internship.",
   ],
   principles: [
     {
@@ -177,25 +183,21 @@ export const skillGroups: SkillGroup[] = [
       "Django",
       "REST APIs",
       "JWT Authentication",
-      "Zod",
       "PostgreSQL",
+      "Supabase",
       "MariaDB",
       "SQLite",
       "Prisma",
     ],
   },
   {
-    title: "Systems, Infra & Languages",
+    title: "Systems & Tools",
     items: [
       "Docker",
       "Linux",
       "Git",
-      "Automated Testing",
       "Bash Scripting",
       "AI-assisted coding",
-      "Arabic (Native)",
-      "English (Upper-Intermediate)",
-      "French (Intermediate)",
     ],
   },
 ];
@@ -213,6 +215,10 @@ export const projects: Project[] = [
     title: "PC Craft",
     tagline:
       "Full-stack PC hardware store & interactive 8-slot custom PC builder with live compatibility checks.",
+    timelineTitle: "PC Craft",
+    timelineSummary:
+      "Full-stack PC hardware store and custom 8-slot PC builder built with Next.js, React, Express, and PostgreSQL.",
+    timelineTech: ["TypeScript", "Next.js", "React", "Express", "PostgreSQL", "Prisma"],
     category: "Full-Stack",
     year: "2026",
     role: "Full-Stack Developer",
@@ -253,13 +259,17 @@ export const projects: Project[] = [
     title: "Atlas Walk",
     tagline:
       "Modular 6-app trilingual e-commerce platform in English, French, and Arabic (RTL) with Stripe Checkout.",
+    timelineTitle: "Atlas Walk",
+    timelineSummary:
+      "Trilingual e-commerce store (EN/FR/AR) built with Python and Django, featuring RTL support and variant stock tracking.",
+    timelineTech: ["Python", "Django", "JavaScript", "SQLite", "Stripe"],
     category: "Full-Stack",
     year: "2026",
     role: "Full-Stack & Backend Developer",
     status: "Personal Project",
     featured: true,
     summary:
-      "Built with Python, Django, Vanilla JS, and CSS logical properties—featuring variant-level stock, verified-buyer reviews, and 141 automated tests.",
+      "Built with Python, Django, Vanilla JS, and CSS logical properties—featuring variant-level stock, verified-buyer reviews, and automated tests.",
     description:
       "Atlas Walk is a modular 6-app Django store (catalog, cart, accounts, orders, reviews, favorites) supporting seamless English, French, and RTL Arabic layouts. It pairs a progressively enhanced Fetch API UI and light/dark themes with a strict, transactional back end.",
     architecture:
@@ -267,10 +277,10 @@ export const projects: Project[] = [
     highlights: [
       "Trilingual support (EN / FR / AR) with full RTL layout powered by CSS logical properties.",
       "Variant-level stock tracking, session cart, wishlist, verified-buyer reviews, and Stripe webhook verification.",
-      "Backed by 141 automated tests using Django TestCase and unittest.mock.",
+      "Backed by an automated test suite using Django TestCase and unittest.mock.",
     ],
     metrics: [
-      { label: "Test Suite", value: "141 Tests" },
+      { label: "Test Suite", value: "Automated" },
       { label: "Languages", value: "EN / FR / AR" },
       { label: "Django Apps", value: "6 Modular" },
     ],
@@ -290,6 +300,10 @@ export const projects: Project[] = [
     title: "Custom HTTP Web Server",
     tagline:
       "Concurrent HTTP/1.1 web server engineered from scratch in standard C++98.",
+    timelineTitle: "webserv",
+    timelineSummary:
+      "Custom HTTP/1.1 web server built from scratch in C++ to parse and serve requests.",
+    timelineTech: ["C++", "HTTP/1.1", "Linux"],
     category: "Systems",
     year: "2025",
     role: "Systems Programmer · Team of 3",
@@ -318,6 +332,10 @@ export const projects: Project[] = [
     title: "Complete Docker Web Infrastructure",
     tagline:
       "Multi-container web stack running NGINX, WordPress, MariaDB, Redis, and FTP with Docker Compose.",
+    timelineTitle: "inception",
+    timelineSummary:
+      "Multi-container Docker stack running WordPress, NGINX, MariaDB, Redis, and FTP.",
+    timelineTech: ["Docker", "NGINX", "MariaDB", "Redis", "WordPress"],
     category: "Tools",
     year: "2025",
     role: "Infrastructure Engineer",
@@ -346,6 +364,10 @@ export const projects: Project[] = [
     title: "Command-Line Shell Program",
     tagline:
       "Custom Bash-like command-line interpreter built from scratch in C.",
+    timelineTitle: "minishell",
+    timelineSummary:
+      "Bash-like UNIX command-line shell built from scratch in C.",
+    timelineTech: ["C", "Linux", "POSIX"],
     category: "Systems",
     year: "2024",
     role: "Systems Programmer · Team of 2",
@@ -371,10 +393,19 @@ export const projects: Project[] = [
   },
 ];
 
+/** Display order for the projects timeline (does not reorder the data arrays). */
+export const projectTimelineOrder = [
+  "minishell",
+  "webserv",
+  "inception",
+  "atlas-walk",
+  "pc-craft",
+];
+
 export const experience: ExperienceItem[] = [
   {
     id: "1337-education",
-    period: "2023 — 2026",
+    period: "2023 — Present",
     role: "Software Engineering — Common Core",
     company: "1337 Coding School (UM6P)",
     location: "Morocco",
@@ -384,7 +415,7 @@ export const experience: ExperienceItem[] = [
     highlights: [
       "Built low-level systems in C and C++98 in team projects, including a custom Bash-like shell (minishell, pair) and a concurrent HTTP/1.1 web server (webserv, team of 3).",
       "Designed and deployed multi-container Docker infrastructure (NGINX, WordPress, MariaDB, Redis).",
-      "Built full-stack web platforms in TypeScript (Next.js, Express, Prisma, PostgreSQL) and Python (Django, Stripe, 141 automated tests).",
+      "Built full-stack web platforms in TypeScript (Next.js, Express, Prisma, PostgreSQL) and Python (Django, Stripe, automated tests).",
       "Seeking a 4 to 6 month end-of-studies internship as a Full-Stack or Backend Web Developer with an internship agreement provided by 1337.",
     ],
     tech: [
@@ -415,8 +446,10 @@ export const uiEn: UIStrings = {
     switchThemeDark: "Switch to dark mode",
     switchLanguage: "Passer en Français",
     toggleMenu: "Toggle navigation menu",
+    backToTop: "back to top",
   },
   hero: {
+    getInTouch: "Get in touch",
     viewProjects: "View Projects",
     copyEmail: "Copy Email",
     emailCopied: "Email Copied",
@@ -472,6 +505,7 @@ export const uiEn: UIStrings = {
     openMail: "Open Mail App",
     footerBuiltWith: "Crafted with Next.js & TypeScript.",
     quickNav: "Quick navigation:",
+    copyright: "© 2026 Yassir Sbai Jouilil. All rights reserved.",
   },
   commandPalette: {
     placeholder: "Jump to section, open project, or run action...",

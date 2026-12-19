@@ -14,8 +14,10 @@ export interface UIStrings {
     switchThemeDark: string;
     switchLanguage: string;
     toggleMenu: string;
+    backToTop: string;
   };
   hero: {
+    getInTouch: string;
     viewProjects: string;
     copyEmail: string;
     emailCopied: string;
@@ -63,6 +65,7 @@ export interface UIStrings {
     openMail: string;
     footerBuiltWith: string;
     quickNav: string;
+    copyright: string;
   };
   commandPalette: {
     placeholder: string;
@@ -86,8 +89,10 @@ export const uiFr: UIStrings = {
     switchThemeDark: "Passer au thème sombre",
     switchLanguage: "Switch to English",
     toggleMenu: "Ouvrir le menu de navigation",
+    backToTop: "haut de page",
   },
   hero: {
+    getInTouch: "Me contacter",
     viewProjects: "Voir les projets",
     copyEmail: "Copier l'e-mail",
     emailCopied: "E-mail copié",
@@ -143,6 +148,7 @@ export const uiFr: UIStrings = {
     openMail: "Ouvrir Mail",
     footerBuiltWith: "Conçu avec Next.js & TypeScript.",
     quickNav: "Navigation rapide :",
+    copyright: "© 2026 Yassir Sbai Jouilil. Tous droits réservés.",
   },
   commandPalette: {
     placeholder: "Aller à une section, ouvrir un projet ou lancer une action...",
@@ -169,14 +175,14 @@ export const profileFr: Profile = {
   email: "ysbai-jo.pro@outlook.com",
   resumeUrl: "/resume-fr.pdf",
   availability: {
-    label: "Disponible immédiatement · Stage PFE 4 à 6 mois (convention 1337)",
+    label: "Ouvert aux opportunités",
     available: true,
   },
   currentFocus: "Next.js, TypeScript, Node.js/Express, Django & PostgreSQL",
   yearsOfCraft: "2023 — 2026",
   aboutParagraphs: [
     "Étudiant en développement informatique à l'école 1337 (UM6P) au Maroc, j'allie technologies web modernes et programmation système. À travers le tronc commun peer-to-peer et mes réalisations full-stack, je livre des solutions fiables et maintenables de la conception au déploiement.",
-    "Récemment, j'ai développé PC Craft — une boutique de matériel PC avec configurateur interactif à 8 emplacements sous Next.js, Express, Prisma et PostgreSQL — ainsi qu'Atlas Walk, une boutique e-commerce trilingue (EN/FR/AR) sous Django validée par 141 tests automatisés. Je parle arabe (langue maternelle), anglais (Upper-Intermediate) et français (Intermediate), et je suis disponible immédiatement pour un stage PFE de 4 à 6 mois.",
+    "Récemment, j'ai développé PC Craft — une boutique de matériel PC avec configurateur interactif à 8 emplacements sous Next.js, Express, Prisma et PostgreSQL — ainsi qu'Atlas Walk, une boutique e-commerce trilingue (EN/FR/AR) sous Django validée par une suite de tests automatisés. Je parle arabe (langue maternelle), anglais (Upper-Intermediate) et français (Intermediate), et je suis disponible immédiatement pour un stage PFE de 4 à 6 mois.",
   ],
   principles: [
     {
@@ -241,25 +247,21 @@ export const skillGroupsFr: SkillGroup[] = [
       "Django",
       "API REST",
       "Authentification JWT",
-      "Zod",
       "PostgreSQL",
+      "Supabase",
       "MariaDB",
       "SQLite",
       "Prisma",
     ],
   },
   {
-    title: "Systèmes, Outils & Langues",
+    title: "Systèmes & Outils",
     items: [
       "Docker",
       "Linux",
       "Git",
-      "Tests automatisés",
       "Scripting Bash",
       "Codage assisté par l'IA",
-      "Arabe (Maternel)",
-      "Anglais (Upper-Intermediate)",
-      "Français (Intermediate)",
     ],
   },
 ];
@@ -270,6 +272,10 @@ export const projectsFr: Project[] = [
     title: "PC Craft",
     tagline:
       "Boutique de matériel PC full-stack & configurateur interactif à 8 emplacements avec vérification de compatibilité.",
+    timelineTitle: "PC Craft",
+    timelineSummary:
+      "Boutique full-stack de matériel informatique et configurateur PC à 8 emplacements construite avec Next.js, React, Express et PostgreSQL.",
+    timelineTech: ["TypeScript", "Next.js", "React", "Express", "PostgreSQL", "Prisma"],
     category: "Full-Stack",
     year: "2026",
     role: "Développeur Full-Stack",
@@ -310,13 +316,17 @@ export const projectsFr: Project[] = [
     title: "Atlas Walk",
     tagline:
       "Plateforme e-commerce modulaire (6 apps Django) trilingue en anglais, français et arabe (RTL) avec Stripe Checkout.",
+    timelineTitle: "Atlas Walk",
+    timelineSummary:
+      "Boutique e-commerce trilingue (EN/FR/AR) conçue avec Python et Django, intégrant le support RTL et le stock par variante.",
+    timelineTech: ["Python", "Django", "JavaScript", "SQLite", "Stripe"],
     category: "Full-Stack",
     year: "2026",
     role: "Développeur Full-Stack & Backend",
     status: "Projet personnel",
     featured: true,
     summary:
-      "Conçue avec Python, Django, Vanilla JS et propriétés logiques CSS — gestion de stock par variante, avis vérifiés et 141 tests automatisés.",
+      "Conçue avec Python, Django, Vanilla JS et propriétés logiques CSS — gestion de stock par variante, avis vérifiés et tests automatisés.",
     description:
       "Atlas Walk est une boutique Django modulaire en 6 applications (catalogue, panier, comptes, commandes, avis, favoris) gérant l'anglais, le français et l'arabe RTL. Elle associe une interface Fetch API à thèmes clair/sombre et un backend transactionnel rigoureux.",
     architecture:
@@ -324,10 +334,10 @@ export const projectsFr: Project[] = [
     highlights: [
       "Support trilingue (EN / FR / AR) avec mise en page RTL complète via propriétés logiques CSS.",
       "Stock par variante, panier en session, favoris, avis d'acheteurs vérifiés et webhooks Stripe.",
-      "Validé par 141 tests automatisés avec Django TestCase et unittest.mock.",
+      "Validé par une suite de tests automatisés avec Django TestCase et unittest.mock.",
     ],
     metrics: [
-      { label: "Tests", value: "141 Tests" },
+      { label: "Tests", value: "Automatisés" },
       { label: "Langues", value: "EN / FR / AR" },
       { label: "Apps Django", value: "6 Modules" },
     ],
@@ -347,6 +357,10 @@ export const projectsFr: Project[] = [
     title: "Serveur Web HTTP Personnalisé",
     tagline:
       "Serveur HTTP/1.1 concurrent conçu de A à Z en langage C++98 standard.",
+    timelineTitle: "webserv",
+    timelineSummary:
+      "Serveur HTTP/1.1 conçu de A à Z en C++ pour analyser et servir des requêtes.",
+    timelineTech: ["C++", "HTTP/1.1", "Linux"],
     category: "Systems",
     year: "2025",
     role: "Programmeur Système · Équipe de 3",
@@ -375,6 +389,10 @@ export const projectsFr: Project[] = [
     title: "Infrastructure Web Complète via Docker",
     tagline:
       "Stack multi-conteneurs orchestrant NGINX, WordPress, MariaDB, Redis et FTP via Docker Compose.",
+    timelineTitle: "inception",
+    timelineSummary:
+      "Stack Docker multi-conteneurs : WordPress, NGINX, MariaDB, Redis et FTP.",
+    timelineTech: ["Docker", "NGINX", "MariaDB", "Redis", "WordPress"],
     category: "Tools",
     year: "2025",
     role: "Ingénieur Infrastructure",
@@ -403,6 +421,10 @@ export const projectsFr: Project[] = [
     title: "Interpréteur de Commandes (Shell)",
     tagline:
       "Interpréteur de ligne de commande similaire à Bash développé de A à Z en C.",
+    timelineTitle: "minishell",
+    timelineSummary:
+      "Shell UNIX de type Bash développé de A à Z en C.",
+    timelineTech: ["C", "Linux", "POSIX"],
     category: "Systems",
     year: "2024",
     role: "Programmeur Système · Binôme",
@@ -431,7 +453,7 @@ export const projectsFr: Project[] = [
 export const experienceFr: ExperienceItem[] = [
   {
     id: "1337-education",
-    period: "2023 — 2026",
+    period: "2023 — Présent",
     role: "Développement Informatique — Tronc Commun (Common Core)",
     company: "École 1337 (UM6P)",
     location: "Maroc",
@@ -441,7 +463,7 @@ export const experienceFr: ExperienceItem[] = [
     highlights: [
       "Développement de projets systèmes en C et C++98 en équipe, dont un shell similaire à Bash (minishell, binôme) et un serveur HTTP/1.1 concurrent (webserv, équipe de 3).",
       "Conception et déploiement d'infrastructures multi-conteneurs Docker (NGINX, WordPress, MariaDB, Redis).",
-      "Réalisation de plateformes web full-stack en TypeScript (Next.js, Express, Prisma, PostgreSQL) et Python (Django, Stripe, 141 tests automatisés).",
+      "Réalisation de plateformes web full-stack en TypeScript (Next.js, Express, Prisma, PostgreSQL) et Python (Django, Stripe, tests automatisés).",
       "À la recherche d'un stage PFE de 4 à 6 mois en développement Full-Stack ou Backend avec convention fournie par 1337.",
     ],
     tech: [

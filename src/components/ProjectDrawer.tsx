@@ -47,14 +47,14 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
         type="button"
         aria-label={ui.drawer.close}
         onClick={onClose}
-        className="fixed inset-0 bg-black/65 backdrop-blur-xs transition-opacity"
+        className="fixed inset-0 bg-black/60 transition-opacity"
       />
 
       {/* Drawer Panel */}
       <div
-        className="relative z-10 flex h-full w-full max-w-xl flex-col overflow-y-auto border-l p-6 shadow-2xl sm:p-8"
+        className="relative z-10 flex h-full w-full max-w-xl flex-col overflow-y-auto border-l p-6 sm:p-8"
         style={{
-          backgroundColor: "var(--bg-surface)",
+          backgroundColor: "var(--bg-canvas)",
           borderColor: "var(--border-strong)",
         }}
       >
@@ -64,9 +64,9 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
             <span
               className="rounded-md border px-2 py-0.5 uppercase"
               style={{
-                backgroundColor: "var(--accent-soft)",
-                borderColor: "var(--accent-border)",
-                color: "var(--accent)",
+                backgroundColor: "var(--bg-surface)",
+                borderColor: "var(--border-subtle)",
+                color: "var(--text-primary)",
               }}
             >
               {ui.projects.categoryLabels[project.category]}
@@ -111,7 +111,7 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
         >
           {project.metrics.map((metric) => (
             <div key={metric.label}>
-              <p className="font-mono text-sm font-bold text-accent">
+              <p className="font-mono text-sm font-bold text-primary">
                 {metric.value}
               </p>
               <p className="mt-0.5 text-xs text-muted">{metric.label}</p>
@@ -142,7 +142,7 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
             <ul className="space-y-2.5">
               {project.highlights.map((item) => (
                 <li key={item} className="flex items-start gap-2.5">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-muted" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -201,7 +201,7 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
                 borderColor: "var(--border-subtle)",
               }}
             >
-              <FolderGit2 className="h-4 w-4 text-accent" />
+              <FolderGit2 className="h-4 w-4 text-muted" />
               <span>{ui.drawer.viewSource}</span>
             </a>
           )}
