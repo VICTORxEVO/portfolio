@@ -181,8 +181,8 @@ export const profileFr: Profile = {
   currentFocus: "Next.js, TypeScript, Node.js/Express, Django & PostgreSQL",
   yearsOfCraft: "2023 — 2026",
   aboutParagraphs: [
-    "Étudiant en développement informatique à l'école 1337 (UM6P) au Maroc, j'allie technologies web modernes et programmation système. À travers le tronc commun peer-to-peer et mes réalisations full-stack, je livre des solutions fiables et maintenables de la conception au déploiement.",
-    "Récemment, j'ai développé PC Craft — une boutique de matériel PC avec configurateur interactif à 8 emplacements sous Next.js, Express, Prisma et PostgreSQL — ainsi qu'Atlas Walk, une boutique e-commerce trilingue (EN/FR/AR) sous Django validée par une suite de tests automatisés. Je parle arabe (langue maternelle), anglais (Upper-Intermediate) et français (Intermediate), et je suis disponible immédiatement pour un stage PFE de 4 à 6 mois.",
+    "Étudiant en développement informatique à l'école 1337 (UM6P), je conçois des applications web full-stack et des systèmes bas niveau.",
+    "J'aime transformer des problèmes complexes en logiciels simples et fiables, des systèmes C/C++ et de l'infrastructure Docker aux applications web modernes.",
   ],
   principles: [
     {

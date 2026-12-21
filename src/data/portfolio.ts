@@ -110,8 +110,8 @@ export const profile: Profile = {
   currentFocus: "Next.js, TypeScript, Node.js/Express, Django & PostgreSQL",
   yearsOfCraft: "2023 — 2026",
   aboutParagraphs: [
-    "I'm a software engineering student at 1337 Coding School (UM6P) in Morocco, combining modern web technologies with systems programming. Through 1337's peer-to-peer Common Core and full-stack product builds, I focus on delivering clean, reliable solutions from concept to deployment.",
-    "Recently I built PC Craft—a full-stack PC hardware store and 8-slot compatibility builder with Next.js, Express, Prisma, and PostgreSQL—and Atlas Walk, a trilingual (EN/FR/AR) Django e-commerce platform backed by an automated test suite. I speak Arabic (native), English (Upper-Intermediate), and French (Intermediate), and I'm available immediately for a 4 to 6 month Full-Stack or Backend internship.",
+    "I'm a software engineering student at 1337 Coding School (UM6P), building clean full-stack web apps and low-level systems.",
+    "I enjoy turning complex problems into simple, reliable software—from C/C++ internals and Docker infrastructure to modern web applications.",
   ],
   principles: [
     {
